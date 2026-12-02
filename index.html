@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OwnStack &mdash; Self-Hosted n8n Setup &amp; Zapier Migration</title>
+  <meta name="description" content="Production self-hosted n8n deployment on your own $12/mo VPS. PostgreSQL + Redis queue mode, encrypted off-site backups, error alerts, and Zapier/Make workflow migration." />
+  <style>
+    :root {
+      --bg: #0b0f17;
+      --surface: #121826;
+      --surface-2: #182032;
+      --border: #253047;
+      --text: #f3f6fc;
+      --muted: #9aa7bd;
+      --accent: #ff6d5a;
+      --accent-hover: #ff5540;
+      --green: #34d399;
+      --max: 1040px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(900px 420px at 50% -80px, rgba(255, 109, 90, 0.14), transparent 70%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Nav */
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 15, 23, 0.94);
+      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(12px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.08rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .brand-mark {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: linear-gradient(135deg, var(--accent), #ff955a);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #fff;
+    }
+    .nav-links {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .nav-links a:hover { color: var(--text); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 22px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+    .btn-secondary {
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-secondary:hover {
+      border-color: #3b4b6b;
+      background: #1d273c;
+    }
+    .btn-sm {
+      padding: 8px 14px;
+      font-size: 0.88rem;
+    }
+
+    /* Hero */
+    .hero {
+      padding: 76px 0 58px;
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 109, 90, 0.12);
+      color: #ff9c8f;
+      border: 1px solid rgba(255, 109, 90, 0.35);
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2.05rem, 4.5vw, 3.2rem);
+      line-height: 1.13;
+      letter-spacing: -0.03em;
+      max-width: 830px;
+      margin: 0 auto 18px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.12rem;
+      max-width: 680px;
+      margin: 0 auto 30px;
+    }
+    .hero-cta {
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .trust-strip {
+      margin-top: 26px;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .trust-strip span {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .trust-strip span::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+      border-top: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 1.75rem;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+    .section-sub {
+      color: var(--muted);
+      margin-bottom: 30px;
+      max-width: 680px;
+    }
+
+    /* Calculator */
+    .calc-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 28px;
+      align-items: center;
+    }
+    .calc-slider-wrap label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
+      margin-bottom: 12px;
+      font-size: 0.98rem;
+    }
+    .calc-slider-wrap input[type="range"] {
+      width: 100%;
+      accent-color: var(--accent);
+      cursor: pointer;
+    }
+    .calc-ticks {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+    .calc-results {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: grid;
+      gap: 14px;
+    }
+    .calc-stat-label {
+      font-size: 0.82rem;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .calc-stat-val {
+      font-size: 1.75rem;
+      font-weight: 800;
+      color: var(--green);
+      letter-spacing: -0.02em;
+    }
+    .calc-stat-sub {
+      font-size: 0.88rem;
+      color: #dbe3f3;
+    }
+
+    /* Video Box */
+    .video-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 14px;
+    }
+    .video-frame {
+      width: 100%;
+      max-width: 760px;
+      aspect-ratio: 16 / 9;
+      min-height: 190px;
+      background: #070a10;
+      border: 1px dashed var(--border);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 10px;
+      padding: 20px;
+      color: var(--muted);
+    }
+
+    /* Grid & Cards */
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 270px), 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .card-step {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 8px;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+    code {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.86em;
+      color: #e2e8f0;
+      overflow-wrap: anywhere;
+    }
+
+    /* Comparison Table */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.96rem;
+    }
+    th, td {
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    tr:last-child td { border-bottom: none; }
+    th {
+      background: var(--surface-2);
+      font-weight: 600;
+    }
+    .good { color: var(--green); font-weight: 600; }
+
+    /* Pricing */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      gap: 22px;
+    }
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .price-card.featured {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(255, 109, 90, 0.08), var(--surface) 45%);
+    }
+    .price-tag {
+      font-size: 2.15rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin: 10px 0 4px;
+    }
+    .price-strike {
+      color: var(--muted);
+      text-decoration: line-through;
+      font-size: 1.15rem;
+      font-weight: 500;
+      margin-left: 8px;
+    }
+    .price-note {
+      color: var(--muted);
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+    .checklist {
+      list-style: none;
+      margin-bottom: 24px;
+    }
+    .checklist li {
+      padding: 6px 0;
+      color: #dbe3f3;
+      font-size: 0.94rem;
+      display: flex;
+      gap: 10px;
+    }
+    .checklist li::before {
+      content: "✓";
+      color: var(--green);
+      font-weight: 700;
+    }
+
+    /* Builder Trust Card */
+    .builder-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .builder-meta {
+      max-width: 640px;
+    }
+    .builder-meta h3 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+    .builder-meta p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .builder-links {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* FAQ */
+    .faq-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+      gap: 18px;
+      margin-top: 22px;
+    }
+    .faq-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 22px;
+    }
+    .faq-item h3 {
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+    .faq-item p {
+      color: var(--muted);
+      font-size: 0.93rem;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 760px) {
+      .calc-card { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-links .hide-sm { display: none; }
+      .hero { padding: 48px 0 36px; }
+      section { padding: 42px 0; }
+      .calc-card, .video-box, .price-card, .builder-card { padding: 20px; }
+      .hero-cta .btn { width: 100%; }
+      .calc-slider-wrap label { flex-wrap: wrap; gap: 6px; }
+      table { font-size: 0.86rem; }
+      th, td { padding: 11px 12px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#" class="brand">
+        <span class="brand-mark">O</span>
+        <span>OwnStack</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#calculator" class="hide-sm">Savings</a>
+        <a href="#included" class="hide-sm">Architecture</a>
+        <a href="#pricing" class="hide-sm">Pricing</a>
+        <a href="#faq" class="hide-sm">FAQ</a>
+        <a href="https://cal.com/ownstack/15min" class="btn btn-primary btn-sm">Book 15-Min Audit</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" style="border-top: none;">
+      <div class="container">
+        <span class="badge">Self-Hosted n8n Infrastructure &amp; Zapier/Make Migration</span>
+        <h1>Stop Paying $300–$1,000+/mo for Zapier &amp; Make. Own Your Automation Stack.</h1>
+        <p>
+          OwnStack deploys production-grade, self-hosted <strong>n8n</strong> on your own $12/mo VPS—with PostgreSQL + Redis queue mode, encrypted off-site backups, failure alerts, and your top workflows migrated—for one flat fee.
+        </p>
+        <div class="hero-cta">
+          <a href="https://cal.com/ownstack/15min" class="btn btn-primary">Book a Free 15-Min Cost Audit</a>
+          <a href="#walkthrough" class="btn btn-secondary">Watch 3-Min Walkthrough</a>
+        </div>
+        <div class="trust-strip">
+          <span>Deployed inside your own cloud account</span>
+          <span>Tested backup &amp; restore included</span>
+          <span>3–5 day turnaround</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="calculator">
+      <div class="container">
+        <h2 class="section-title">How Much Would You Save?</h2>
+        <p class="section-sub">Slide to your current monthly Zapier or Make bill (compared against a typical $12/mo VPS).</p>
+        <div class="calc-card">
+          <div class="calc-slider-wrap">
+            <label for="spendRange">
+              <span>Current Zapier / Make Bill</span>
+              <span id="spendDisplay" style="color: var(--accent);">$300 / mo</span>
+            </label>
+            <input id="spendRange" type="range" min="80" max="1500" step="20" value="300" />
+            <div class="calc-ticks">
+              <span>$80/mo</span>
+              <span>$500/mo</span>
+              <span>$1,000/mo</span>
+              <span>$1,500/mo</span>
+            </div>
+            <p style="color: var(--muted); font-size: 0.88rem; margin-top: 16px;">
+              Estimate assumes moving onto a dedicated ~$12/mo Ubuntu VPS (2 vCPU / 4 GB RAM) with unlimited internal workflow executions.
+            </p>
+          </div>
+          <div class="calc-results">
+            <div>
+              <div class="calc-stat-label">Estimated Annual Savings</div>
+              <div class="calc-stat-val" id="annualSavings">$3,456 / yr</div>
+            </div>
+            <div class="calc-stat-sub" id="paybackText">
+              Beta setup ($299) pays for itself in ~<strong>1.0 month</strong>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="walkthrough">
+      <div class="container">
+        <div class="video-box">
+          <h2 class="section-title">See the Exact Production Setup (3 Minutes)</h2>
+          <p class="section-sub" style="margin-bottom: 10px;">
+            Why 1-click Docker tutorials break under load—and how queue mode, backups, and error alerts prevent silent failures.
+          </p>
+          <div class="video-frame">
+            <strong>3-Minute Architecture &amp; Queue-Mode Walkthrough</strong>
+            <span>Video recording uploading shortly &mdash; book a quick 15-min audit for a live screen-share demo of the production stack.</span>
+            <a href="https://cal.com/ownstack/15min" class="btn btn-secondary btn-sm">Book Live 15-Min Demo</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">How It Works</h2>
+        <p class="section-sub">Zero DevOps learning curve for your team—from audit to tested handover in under a week.</p>
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-step">Step 01 &bull; Day 1</div>
+            <h3>15-Min Workflow &amp; Cost Audit</h3>
+            <p>We review your current Zapier/Make workflows, identify any custom API quirks, and confirm exact monthly savings before you pay.</p>
+          </div>
+          <div class="card">
+            <div class="card-step">Step 02 &bull; Days 2–4</div>
+            <h3>Production Deploy &amp; Migration</h3>
+            <p>We deploy queue-mode n8n inside your own Hetzner/DigitalOcean/AWS account, configure SSL, off-site backups, error alerts, and rebuild your top 3 workflows.</p>
+          </div>
+          <div class="card">
+            <div class="card-step">Step 03 &bull; Day 5</div>
+            <h3>Restore Drill &amp; Handover</h3>
+            <p>We verify webhook reliability and backup restoration, hand over root credentials, and send custom Loom docs for your team.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="included">
+      <div class="container">
+        <h2 class="section-title">What's Included in Every Deployment</h2>
+        <p class="section-sub">Engineered for reliability under real client webhooks—not a fragile single-container tutorial install.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>1. PostgreSQL + Redis Queue Mode</h3>
+            <p>Dedicated main + worker containers backed by Postgres and Redis so concurrent webhooks never lock the database or freeze the UI.</p>
+          </div>
+          <div class="card">
+            <h3>2. Custom Domain &amp; Auto-HTTPS</h3>
+            <p>Clean <code>automations.yourcompany.com</code> endpoint behind Caddy reverse proxy with proper webhook URL and proxy headers.</p>
+          </div>
+          <div class="card">
+            <h3>3. Encrypted Off-Site Backups</h3>
+            <p>Automated daily PostgreSQL dumps paired with your <code>N8N_ENCRYPTION_KEY</code> pushed off-server (S3 / Backblaze B2) + verified restore test.</p>
+          </div>
+          <div class="card">
+            <h3>4. Zero-Silent-Failure Alerts</h3>
+            <p>Global Error Trigger workflow pre-configured to alert your Slack, Discord, or email the instant any workflow fails.</p>
+          </div>
+          <div class="card">
+            <h3>5. Disk &amp; Memory Guardrails</h3>
+            <p>Automatic execution log pruning and container memory caps so old run history never quietly fills up your VPS disk.</p>
+          </div>
+          <div class="card">
+            <h3>6. Migration + Team Handover</h3>
+            <p>Up to 3 existing Zapier or Make workflows rebuilt and tested in n8n, plus a 30-min live handover and Loom docs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">Zapier / Make vs. OwnStack n8n</h2>
+        <p class="section-sub">Per-task pricing punishes you as your business scales. Self-hosting fixes the math permanently.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Factor</th>
+                <th>Zapier / Make (Team Scale)</th>
+                <th>Self-Hosted n8n (Your Server)</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Monthly Software Cost</strong></td>
+                <td>$250 – $1,000+/mo (task limits)</td>
+                <td class="good">~$10 – $20/mo VPS</td>
+              </tr>
+              <tr>
+                <td><strong>Execution Limits</strong></td>
+                <td>Strict caps &amp; overage charges</td>
+                <td class="good">Unlimited runs (hardware-bound)</td>
+              </tr>
+              <tr>
+                <td><strong>Data Privacy</strong></td>
+                <td>Stored on third-party SaaS clouds</td>
+                <td class="good">100% inside your own cloud account</td>
+              </tr>
+              <tr>
+                <td><strong>Custom Code &amp; Webhooks</strong></td>
+                <td>Restricted / gated by higher tiers</td>
+                <td class="good">Full JavaScript/Python &amp; API freedom</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="container">
+        <h2 class="section-title">Simple, Fixed Pricing</h2>
+        <p class="section-sub">No hourly billing surprises. Typically pays for itself inside 1–2 months of saved SaaS fees.</p>
+        <div class="pricing-grid">
+          <div class="price-card featured">
+            <div>
+              <span class="badge" style="margin-bottom: 8px;">Launch Beta (First 2 Clients)</span>
+              <h3>Production Setup + Migration</h3>
+              <div class="price-tag">$299 <span class="price-strike">$499</span></div>
+              <p class="price-note">One-time flat fee &bull; Delivered in 3–5 business days</p>
+              <ul class="checklist">
+                <li>Full PostgreSQL + Redis queue-mode setup on your VPS</li>
+                <li>Custom domain, SSL, and webhook hardening</li>
+                <li>Automated daily off-site backups + restore drill</li>
+                <li>Global Slack/Email error alerting workflow</li>
+                <li>Up to 3 Zapier / Make workflows migrated &amp; tested</li>
+                <li>30-min handover call + custom Loom documentation</li>
+              </ul>
+            </div>
+            <a href="https://cal.com/ownstack/15min" class="btn btn-primary">Claim Beta Slot ($299)</a>
+          </div>
+
+          <div class="price-card">
+            <div>
+              <span class="badge" style="background: rgba(52,211,153,0.12); color: #6ee7b7; border-color: rgba(52,211,153,0.35); margin-bottom: 8px;">Optional Ongoing Care</span>
+              <h3>Care &amp; Automation Retainer</h3>
+              <div class="price-tag">$249 <span style="font-size: 1rem; font-weight: 500; color: var(--muted);">/ month</span></div>
+              <p class="price-note">Cancel anytime &bull; Never touch SSH or upgrades yourself</p>
+              <ul class="checklist">
+                <li>Safe, tested n8n version upgrades (zero surprise breakage)</li>
+                <li>Monthly backup restore verification &amp; uptime monitoring</li>
+                <li>Up to 3 hours/month of workflow fixes or new builds</li>
+                <li>Priority Slack / email support for API or webhook issues</li>
+              </ul>
+            </div>
+            <a href="https://cal.com/ownstack/15min" class="btn btn-secondary">Discuss Retainer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <div class="builder-card">
+          <div class="builder-meta">
+            <h3>Built &amp; Supported Directly by Sahil Kapoor</h3>
+            <p>
+              Software &amp; automation engineer. No outsourced junior handoffs—you work directly with the engineer who designs your Docker/queue architecture, migrates your workflows, and tests your backups.
+            </p>
+          </div>
+          <div class="builder-links">
+            <a href="https://github.com/sahilLikes2Code" class="btn btn-secondary btn-sm">GitHub</a>
+            <a href="https://www.linkedin.com/in/sahil044/" class="btn btn-secondary btn-sm">LinkedIn</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="container">
+        <h2 class="section-title">Quick FAQ</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <h3>Do I keep 100% ownership of the server and workflows?</h3>
+            <p>Yes. Everything is deployed inside your own Hetzner, DigitalOcean, or AWS account. You hold full root access, credentials, and documentation from day one.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What server do I need and how much does hosting cost?</h3>
+            <p>A standard 2 vCPU / 4 GB RAM Ubuntu VPS on Hetzner (~€5–€7/mo) or DigitalOcean (~$12–$24/mo) handles thousands of daily workflow executions easily.</p>
+          </div>
+          <div class="faq-item">
+            <h3>How is this different from a cheap 1-click Docker install?</h3>
+            <p>1-click installs use single-process SQLite, run without Redis queue workers, skip off-site <code>N8N_ENCRYPTION_KEY</code> backups, and fail silently. This setup is engineered for real production workloads.</p>
+          </div>
+          <div class="faq-item">
+            <h3>What if we have more than 3 Zapier/Make workflows?</h3>
+            <p>We migrate your 3 highest-volume workflows in the base setup. Any extra workflows are quoted flat upfront after the 15-min audit—or handled under the monthly retainer.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container" style="display: flex; justify-content: space-between; width: 100%; flex-wrap: wrap; gap: 12px;">
+      <span>&copy; 2026 OwnStack &mdash; Self-Hosted Automation Infrastructure</span>
+      <span>Contact: <a href="mailto:sahil.ownstack@gmail.com" style="text-decoration: underline;">sahil.ownstack@gmail.com</a></span>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const slider = document.getElementById('spendRange');
+      const spendDisplay = document.getElementById('spendDisplay');
+      const annualSavings = document.getElementById('annualSavings');
+      const paybackText = document.getElementById('paybackText');
+      const vpsMonthly = 12;
+      const setupFee = 299;
+
+      function update() {
+        const current = Number(slider.value);
+        const monthlySaved = Math.max(0, current - vpsMonthly);
+        const yearly = monthlySaved * 12;
+        const monthsToPayback = monthlySaved > 0 ? (setupFee / monthlySaved).toFixed(1) : '—';
+
+        spendDisplay.textContent = '$' + current.toLocaleString() + ' / mo';
+        annualSavings.textContent = '$' + yearly.toLocaleString() + ' / yr';
+        paybackText.innerHTML = 'Beta setup ($299) pays for itself in ~<strong>' + monthsToPayback + ' months</strong>.';
+      }
+
+      slider.addEventListener('input', update);
+      update();
+    })();
+  </script>
+</body>
+</html>
