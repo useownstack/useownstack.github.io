@@ -5,8 +5,6 @@
     @media (prefers-reduced-motion: reduce) { .eye-blink { animation: none; } }
   </style>
 
-  <ellipse cx="86" cy="148" rx="54" ry="6" fill="#040508" opacity="0.8"/>
-
   <!-- Signature Beaver Paddle Tail -->
   <path d="M50 114 C28 103 7 112 5 127 C3 140 18 147 38 141 C47 138 52 132 54 124 Z" fill="#1D2432" stroke="#51607D" stroke-width="2" stroke-linejoin="round"/>
   <path d="M14 118 L39 137 M24 112 L47 130 M10 129 L27 141" stroke="#3F4C63" stroke-width="1.4" stroke-linecap="round"/>

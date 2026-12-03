@@ -7,8 +7,6 @@
     @media (prefers-reduced-motion: reduce) { .eye-blink, .led-pulse { animation: none; } }
   </style>
 
-  <ellipse cx="82" cy="148" rx="48" ry="6" fill="#040508" opacity="0.8"/>
-
   <!-- Signature Beaver Paddle Tail -->
   <path d="M54 114 C32 103 11 112 9 127 C7 140 22 147 42 141 C51 138 56 132 58 124 Z" fill="#1D2432" stroke="#51607D" stroke-width="2" stroke-linejoin="round"/>
   <path d="M18 118 L43 137 M28 112 L51 130 M14 129 L31 141" stroke="#3F4C63" stroke-width="1.4" stroke-linecap="round"/>

@@ -14,9 +14,6 @@
     }
   </style>
 
-  <!-- Subtle dark ground shadow -->
-  <ellipse cx="82" cy="148" rx="48" ry="6" fill="#040508" opacity="0.8"/>
-
   <!-- Signature Beaver Paddle Tail (unmistakable wide cross-hatched paddle) -->
   <g>
     <path d="M54 114 C32 103 11 112 9 127 C7 140 22 147 42 141 C51 138 56 132 58 124 Z" fill="#1D2432" stroke="#51607D" stroke-width="2" stroke-linejoin="round"/>

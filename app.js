@@ -27,8 +27,6 @@
   const saasBarLabel = document.getElementById('saasBarLabel');
   const saasBarFill = document.getElementById('saasBarFill');
   const vpsBarFill = document.getElementById('vpsBarFill');
-  const keeperCaption = document.getElementById('calcKeeperCaption');
-  const calcSvgBill = document.getElementById('calcSvgBill');
   const presetBtns = document.querySelectorAll('.preset-btn');
 
   const vpsMonthly = 12;
@@ -63,18 +61,6 @@
     presetBtns.forEach((btn) => {
       btn.classList.toggle('active', Number(btn.dataset.spend) === current);
     });
-
-    if (calcSvgBill) calcSvgBill.textContent = '$' + current.toLocaleString() + '/mo';
-
-    if (keeperCaption) {
-      if (current >= 700) {
-        keeperCaption.textContent = 'Too much rent.';
-      } else if (current >= 300) {
-        keeperCaption.textContent = 'Clean math.';
-      } else {
-        keeperCaption.textContent = 'Still pays fast.';
-      }
-    }
   }
 
   if (slider) {

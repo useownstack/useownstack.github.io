@@ -598,33 +598,19 @@ h1 {
   display: block;
   height: auto;
   user-select: none;
+  filter: drop-shadow(0 10px 16px rgba(0, 0, 0, 0.45));
 }
 
 .beaver-hero {
   width: 138px;
 }
 
-.beaver-savings {
-  width: 88px;
-  flex-shrink: 0;
-}
-
 .beaver-mig {
   width: 108px;
 }
 
-.beaver-arch {
-  width: 84px;
-  flex-shrink: 0;
-}
-
 .beaver-backup {
   width: 112px;
-  flex-shrink: 0;
-}
-
-.beaver-price {
-  width: 54px;
   flex-shrink: 0;
 }
 
@@ -686,34 +672,6 @@ h1 {
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   color: var(--text-soft);
-}
-
-/* Character Micro-animations */
-.keeper-eye {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: keeperBlink 5.4s ease-in-out infinite;
-}
-
-.keeper-led {
-  animation: statusPulse 2.8s ease-in-out infinite;
-}
-
-.keeper-bob {
-  animation: keeperIdle 4.5s ease-in-out infinite;
-}
-
-.trace-flow {
-  stroke-dasharray: 6 6;
-  animation: traceMove 2.4s linear infinite;
-}
-
-.crate-slide {
-  animation: crateTransfer 4.2s ease-in-out infinite;
-}
-
-.keeper-scan {
-  animation: keeperScan 3s ease-in-out infinite;
 }
 
 /* Savings Calculator */
@@ -914,44 +872,6 @@ input[type="range"]::-moz-range-thumb {
   color: var(--green);
   letter-spacing: -0.03em;
   line-height: 1.1;
-}
-
-.calc-keeper-wrap {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 10px 12px;
-}
-
-.calc-bill-contrast {
-  display: grid;
-  gap: 4px;
-  text-align: left;
-  font-family: var(--font-mono);
-}
-
-.calc-bill-old {
-  font-size: 0.78rem;
-  font-weight: 700;
-  color: #ffa598;
-  text-decoration: line-through;
-}
-
-.calc-bill-new {
-  font-size: 0.84rem;
-  font-weight: 700;
-  color: var(--green);
-}
-
-.calc-keeper-caption {
-  font-family: var(--font-mono);
-  font-size: 0.68rem;
-  color: var(--muted);
-  margin-top: 2px;
 }
 
 .calc-payback-box {
@@ -1830,11 +1750,10 @@ td:nth-child(2) {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   padding: 36px;
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
   gap: 28px;
-  flex-wrap: wrap;
 }
 
 .final-cta-copy {
@@ -1909,33 +1828,17 @@ footer {
   50% { opacity: 0.62; transform: scale(0.92); }
 }
 
-@keyframes keeperBlink {
-  0%, 44%, 48%, 100% { transform: scaleY(1); }
-  46% { transform: scaleY(0.14); }
-}
-
-@keyframes keeperIdle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-3px); }
-}
-
-@keyframes traceMove {
-  from { stroke-dashoffset: 24; }
-  to { stroke-dashoffset: 0; }
-}
-
 @keyframes migGlide {
-  0%, 100% { transform: translateX(-22px); }
-  50% { transform: translateX(22px); }
-}
-
-@keyframes keeperScan {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.85; }
+  0%, 100% { transform: translateX(-20px); }
+  50% { transform: translateX(20px); }
 }
 
 /* Responsive Breakpoints */
 @media (max-width: 960px) {
+  .brand-text-sub {
+    display: none;
+  }
+
   .hero-layout,
   .calc-shell,
   .arch-layout,
@@ -1962,6 +1865,26 @@ footer {
   }
 }
 
+@media (max-width: 860px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  .final-cta-card {
+    grid-template-columns: 1fr;
+    justify-items: center;
+  }
+
+  .final-cta-copy {
+    width: 100%;
+    max-width: none;
+  }
+}
+
 @media (max-width: 720px) {
   .migration-desktop {
     display: none;
@@ -1983,19 +1906,7 @@ footer {
   }
 
   .beaver-hero {
-    width: 96px;
-  }
-
-  .nav-links {
-    display: none;
-  }
-
-  .nav-toggle {
-    display: inline-flex;
-  }
-
-  .brand-text-sub {
-    display: none;
+    width: 88px;
   }
 
   .pricing-grid,
@@ -2034,7 +1945,11 @@ footer {
 
   .backup-visual {
     flex-direction: column;
-    align-items: flex-start;
+    align-items: center;
+  }
+
+  .beaver-backup {
+    width: 92px;
   }
 
   .backup-checks {
@@ -2043,10 +1958,6 @@ footer {
 
   .calc-results-top {
     flex-wrap: wrap;
-  }
-
-  .final-cta-card {
-    justify-content: center;
   }
 
   table {
@@ -2072,13 +1983,7 @@ footer {
   }
 
   .status-dot.pulse,
-  .keeper-eye,
-  .keeper-led,
-  .keeper-bob,
-  .trace-flow,
-  .crate-slide,
-  .mig-beaver-mover,
-  .keeper-scan {
+  .mig-beaver-mover {
     animation: none !important;
   }
 
