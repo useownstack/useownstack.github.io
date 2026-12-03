@@ -28,7 +28,6 @@
   const saasBarFill = document.getElementById('saasBarFill');
   const vpsBarFill = document.getElementById('vpsBarFill');
   const keeperCaption = document.getElementById('calcKeeperCaption');
-  const keeperMouth = document.getElementById('calcKeeperMouth');
   const calcSvgBill = document.getElementById('calcSvgBill');
   const presetBtns = document.querySelectorAll('.preset-btn');
 
@@ -65,18 +64,15 @@
       btn.classList.toggle('active', Number(btn.dataset.spend) === current);
     });
 
-    if (calcSvgBill) calcSvgBill.textContent = '$' + current.toLocaleString() + '/MO';
+    if (calcSvgBill) calcSvgBill.textContent = '$' + current.toLocaleString() + '/mo';
 
-    if (keeperCaption && keeperMouth) {
+    if (keeperCaption) {
       if (current >= 700) {
         keeperCaption.textContent = 'Too much rent.';
-        keeperMouth.setAttribute('d', 'M77 45 h10');
       } else if (current >= 300) {
         keeperCaption.textContent = 'Clean math.';
-        keeperMouth.setAttribute('d', 'M76 44 q6 3.5 12 0');
       } else {
         keeperCaption.textContent = 'Still pays fast.';
-        keeperMouth.setAttribute('d', 'M77 44 q5 2.5 10 0');
       }
     }
   }

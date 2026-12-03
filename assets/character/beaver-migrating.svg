@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" fill="none" role="img" aria-label="OwnStack Beaver Migrating Workflow Blocks">
+  <style>
+    .eye-blink { transform-box: fill-box; transform-origin: center; animation: beaverBlink 5.8s ease-in-out infinite; }
+    @keyframes beaverBlink { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(0.12); } }
+    @media (prefers-reduced-motion: reduce) { .eye-blink { animation: none; } }
+  </style>
+
+  <ellipse cx="90" cy="148" rx="56" ry="6" fill="#040508" opacity="0.8"/>
+
+  <!-- Signature Beaver Paddle Tail (angled slightly back in stride) -->
+  <path d="M48 113 C26 101 8 109 6 124 C4 137 19 144 38 138 C46 135 51 129 53 122 Z" fill="#1D2432" stroke="#51607D" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M14 115 L39 134 M24 109 L47 127 M11 126 L28 138" stroke="#3F4C63" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M12 130 L38 110 M23 137 L46 118" stroke="#3F4C63" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Feet in gentle forward stride -->
+  <rect x="49" y="133" width="21" height="10" rx="5" fill="#1F2634" stroke="#51607D" stroke-width="1.8"/>
+  <rect x="82" y="132" width="22" height="10" rx="5" fill="#1F2634" stroke="#51607D" stroke-width="1.8"/>
+
+  <!-- Compact Body (slightly leaned forward) -->
+  <g transform="rotate(4 78 96)">
+    <path d="M44 86 C44 69 57 60 77 60 C97 60 110 69 110 86 L112 117 C112 129 101 137 88 137 H65 C52 137 42 129 42 117 Z" fill="#252D3B" stroke="#52627F" stroke-width="2"/>
+    <path d="M57 75 H98 C103 75 106 79 106 85 L106 113 C106 123 98 130 88 130 H66 C56 130 49 123 49 113 L49 85 C49 79 52 75 57 75 Z" fill="#2D3647"/>
+    <path d="M55 71 Q77 77 100 71" stroke="#FF6D5A" stroke-width="2.6" stroke-linecap="round"/>
+
+    <!-- OwnStack Chest Emblem -->
+    <g transform="translate(65, 87)">
+      <rect x="0" y="12.5" width="24" height="6.5" rx="2" fill="#171C26" stroke="#556582" stroke-width="1.2"/>
+      <rect x="1.5" y="7.5" width="21" height="3.2" rx="1.4" fill="#FF6D5A"/>
+      <rect x="0" y="0" width="24" height="6" rx="2" fill="#374257" stroke="#627496" stroke-width="1.2"/>
+    </g>
+
+    <!-- Ears & Broad Head (eyes looking forward right) -->
+    <circle cx="48" cy="34" r="7" fill="#232B38" stroke="#52627F" stroke-width="1.8"/>
+    <circle cx="48" cy="34" r="3" fill="#3B465C"/>
+    <circle cx="107" cy="34" r="7" fill="#232B38" stroke="#52627F" stroke-width="1.8"/>
+    <circle cx="107" cy="34" r="3" fill="#3B465C"/>
+
+    <path d="M41 49 C41 31 54 23 78 23 C102 23 115 31 115 49 C115 65 102 73 78 73 C54 73 41 65 41 49 Z" fill="#283140" stroke="#566684" stroke-width="2"/>
+    <path d="M49 44 C49 34 60 29 78 29 C96 29 107 34 107 44 C107 53 97 58 78 58 C59 58 49 53 49 44 Z" fill="#333E50"/>
+
+    <path d="M58 36.5 Q64 34 70 36" stroke="#10141B" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M88 36 Q94 34 100 36.5" stroke="#10141B" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="eye-blink">
+      <circle cx="65" cy="43" r="4.4" fill="#0B0E14"/>
+      <circle cx="66.2" cy="41.6" r="1.5" fill="#F4F2EC"/>
+      <circle cx="95" cy="43" r="4.4" fill="#0B0E14"/>
+      <circle cx="96.2" cy="41.6" r="1.5" fill="#F4F2EC"/>
+    </g>
+
+    <rect x="72" y="56.5" width="6.5" height="7.5" rx="1.6" fill="#F4F2EC" stroke="#B5B0A4" stroke-width="1"/>
+    <rect x="79.5" y="56.5" width="6.5" height="7.5" rx="1.6" fill="#F4F2EC" stroke="#B5B0A4" stroke-width="1"/>
+    <path d="M60 53 C60 47.8 67.5 45.8 79 45.8 C90.5 45.8 98 47.8 98 53 C98 57.8 91.5 60.2 84.5 59.2 C81.5 58.7 80 57 79 57 C78 57 76.5 58.7 73.5 59.2 C66.5 60.2 60 57.8 60 53 Z" fill="#ECE8DF" stroke="#C8C3B8" stroke-width="1"/>
+    <path d="M73 47.6 C73 45.8 75.6 45 79 45 C82.4 45 85 45.8 85 47.6 C85 49.6 82.2 51.6 79 51.6 C75.8 51.6 73 49.6 73 47.6 Z" fill="#10141B"/>
+  </g>
+
+  <!-- Connected Workflow Nodes Being Carried Forward -->
+  <g transform="translate(114, 72)">
+    <!-- Connector line between workflow nodes -->
+    <path d="M18 22 H34 V40" stroke="#94A0B4" stroke-width="2" stroke-linecap="round"/>
+    <!-- Orange Workflow Node 1 -->
+    <rect x="0" y="6" width="26" height="26" rx="6" fill="#FF6D5A" stroke="#FFC2B8" stroke-width="1.3"/>
+    <rect x="7" y="14" width="12" height="3" rx="1.5" fill="#090B0F"/>
+    <rect x="7" y="20" width="8" height="3" rx="1.5" fill="#090B0F" opacity="0.65"/>
+    <!-- Off-white Workflow Node 2 -->
+    <rect x="26" y="30" width="24" height="24" rx="6" fill="#ECE8DF" stroke="#B5B0A4" stroke-width="1.3"/>
+    <circle cx="38" cy="42" r="4" fill="#FF6D5A"/>
+  </g>
+
+  <!-- Arms Reaching Forward Supporting Workflow Blocks -->
+  <path d="M52 84 C64 92 84 96 112 92 C116 91 118 96 114 99 C90 105 64 103 48 94" fill="#2B3445" stroke="#556582" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M108 82 C116 84 122 86 126 88 C129 90 128 96 122 96 C115 96 110 92 106 89" fill="#2B3445" stroke="#556582" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 180 160" fill="none" role="img" aria-label="OwnStack Beaver Handing Over Ownership Key">
+  <style>
+    .eye-blink { transform-box: fill-box; transform-origin: center; animation: beaverBlink 5.4s ease-in-out infinite; }
+    @keyframes beaverBlink { 0%, 45%, 49%, 100% { transform: scaleY(1); } 47% { transform: scaleY(0.12); } }
+    @media (prefers-reduced-motion: reduce) { .eye-blink { animation: none; } }
+  </style>
+
+  <ellipse cx="86" cy="148" rx="54" ry="6" fill="#040508" opacity="0.8"/>
+
+  <!-- Signature Beaver Paddle Tail -->
+  <path d="M50 114 C28 103 7 112 5 127 C3 140 18 147 38 141 C47 138 52 132 54 124 Z" fill="#1D2432" stroke="#51607D" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M14 118 L39 137 M24 112 L47 130 M10 129 L27 141" stroke="#3F4C63" stroke-width="1.4" stroke-linecap="round"/>
+  <path d="M11 133 L37 113 M22 140 L46 121" stroke="#3F4C63" stroke-width="1.4" stroke-linecap="round"/>
+
+  <!-- Feet -->
+  <rect x="53" y="133" width="21" height="11" rx="5.5" fill="#1F2634" stroke="#51607D" stroke-width="1.8"/>
+  <rect x="84" y="133" width="21" height="11" rx="5.5" fill="#1F2634" stroke="#51607D" stroke-width="1.8"/>
+
+  <!-- Body -->
+  <path d="M45 87 C45 70 58 61 79 61 C100 61 113 70 113 87 L115 118 C115 130 104 138 91 138 H67 C54 138 43 130 43 118 Z" fill="#252D3B" stroke="#52627F" stroke-width="2"/>
+  <path d="M58 76 H100 C105 76 108 80 108 86 L108 114 C108 124 100 131 90 131 H68 C58 131 50 124 50 114 L50 86 C50 80 53 76 58 76 Z" fill="#2D3647"/>
+  <path d="M56 72 Q79 78 102 72" stroke="#FF6D5A" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- OwnStack Chest Emblem -->
+  <g transform="translate(65, 88)">
+    <rect x="0" y="12.5" width="24" height="6.5" rx="2" fill="#171C26" stroke="#556582" stroke-width="1.2"/>
+    <rect x="1.5" y="7.5" width="21" height="3.2" rx="1.4" fill="#FF6D5A"/>
+    <rect x="0" y="0" width="24" height="6" rx="2" fill="#374257" stroke="#627496" stroke-width="1.2"/>
+  </g>
+
+  <!-- Left arm resting calmly -->
+  <path d="M48 80 C37 85 34 98 39 109 C41 114 47 115 51 111 C55 107 54 98 52 90" fill="#2B3445" stroke="#556582" stroke-width="1.9" stroke-linecap="round"/>
+
+  <!-- Ears & Broad Head (looking calmly right toward customer) -->
+  <circle cx="49" cy="34" r="7" fill="#232B38" stroke="#52627F" stroke-width="1.8"/>
+  <circle cx="49" cy="34" r="3" fill="#3B465C"/>
+  <circle cx="109" cy="34" r="7" fill="#232B38" stroke="#52627F" stroke-width="1.8"/>
+  <circle cx="109" cy="34" r="3" fill="#3B465C"/>
+
+  <path d="M42 49 C42 31 55 23 79 23 C103 23 116 31 116 49 C116 65 103 73 79 73 C55 73 42 65 42 49 Z" fill="#283140" stroke="#566684" stroke-width="2"/>
+  <path d="M50 44 C50 34 61 29 79 29 C97 29 108 34 108 44 C108 53 98 58 79 58 C60 58 50 53 50 44 Z" fill="#333E50"/>
+
+  <path d="M57 36.5 Q63.5 33.5 70 36" stroke="#10141B" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M88 36 Q94.5 33.5 101 36.5" stroke="#10141B" stroke-width="2.2" stroke-linecap="round"/>
+  <g class="eye-blink">
+    <circle cx="65" cy="43" r="4.4" fill="#0B0E14"/>
+    <circle cx="66.3" cy="41.6" r="1.5" fill="#F4F2EC"/>
+    <circle cx="95" cy="43" r="4.4" fill="#0B0E14"/>
+    <circle cx="96.3" cy="41.6" r="1.5" fill="#F4F2EC"/>
+  </g>
+
+  <rect x="72" y="56.5" width="6.5" height="7.5" rx="1.6" fill="#F4F2EC" stroke="#B5B0A4" stroke-width="1"/>
+  <rect x="79.5" y="56.5" width="6.5" height="7.5" rx="1.6" fill="#F4F2EC" stroke="#B5B0A4" stroke-width="1"/>
+  <path d="M60 53 C60 47.8 67.5 45.8 79 45.8 C90.5 45.8 98 47.8 98 53 C98 57.8 91.5 60.2 84.5 59.2 C81.5 58.7 80 57 79 57 C78 57 76.5 58.7 73.5 59.2 C66.5 60.2 60 57.8 60 53 Z" fill="#ECE8DF" stroke="#C8C3B8" stroke-width="1"/>
+  <path d="M73 47.6 C73 45.8 75.6 45 79 45 C82.4 45 85 45.8 85 47.6 C85 49.6 82.2 51.6 79 51.6 C75.8 51.6 73 49.6 73 47.6 Z" fill="#10141B"/>
+
+  <!-- Secondary Ownership Symbol: Crisp OwnStack Orange Key Extended Forward -->
+  <g transform="translate(118, 72)">
+    <circle cx="12" cy="14" r="10" fill="#181E28" stroke="#FF6D5A" stroke-width="3"/>
+    <circle cx="12" cy="14" r="3.5" fill="#FF6D5A"/>
+    <rect x="21" y="11.5" width="32" height="5" rx="2" fill="#FF6D5A"/>
+    <rect x="38" y="16.5" width="5" height="7" rx="1.5" fill="#FF6D5A"/>
+    <rect x="46" y="16.5" width="5" height="9" rx="1.5" fill="#FF6D5A"/>
+  </g>
+
+  <!-- Right Arm Extending Key Calmly -->
+  <path d="M108 82 C117 85 123 87 128 89 C131 91 129 97 123 97 C115 96 109 93 105 90" fill="#2B3445" stroke="#556582" stroke-width="1.9" stroke-linecap="round"/>
+</svg>
