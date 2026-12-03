@@ -9,11 +9,11 @@
   <meta property="og:title" content="OwnStack — Self-Hosted n8n Setup &amp; Zapier Migration" />
   <meta property="og:description" content="Stop paying $300–$1,000+/mo for Zapier &amp; Make. OwnStack deploys production queue-mode n8n inside your own cloud account for one flat fee." />
   <meta property="og:type" content="website" />
-  <link rel="icon" href="./favicon.svg?v=beaver2" type="image/svg+xml" />
+  <link rel="icon" href="./favicon.svg?v=beaver3" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css?v=beaver2" />
+  <link rel="stylesheet" href="./styles.css?v=beaver4" />
 </head>
 <body>
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -122,6 +122,8 @@
                 <span class="status-dot pulse" aria-hidden="true"></span>
               </div>
 
+              <div class="hero-stack-stem" aria-hidden="true"></div>
+
               <div class="hero-stack-block featured">
                 <div class="hero-block-meta">
                   <span class="hero-block-bar core" aria-hidden="true"></span>
@@ -132,6 +134,8 @@
                 </div>
                 <span class="hero-block-tag">2x</span>
               </div>
+
+              <div class="hero-stack-stem" aria-hidden="true"></div>
 
               <div class="hero-stack-block">
                 <div class="hero-block-meta">
@@ -145,6 +149,14 @@
               </div>
             </div>
 
+            <div class="hero-link-bridge" aria-hidden="true">
+              <svg width="34" height="14" viewBox="0 0 34 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <line x1="5" y1="7" x2="29" y2="7" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3 3"/>
+                <polyline points="9,3 4,7 9,11" stroke="#FF6D5A" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="30" cy="7" r="2.6" fill="#34D399"/>
+              </svg>
+            </div>
+
             <div class="hero-beaver-col">
               <span class="beaver-speech">
                 <span class="status-dot pulse" aria-hidden="true"></span>
@@ -154,12 +166,15 @@
                 src="./assets/character/beaver-guardian.svg?v=beaver2"
                 alt=""
                 aria-hidden="true"
-                width="138"
-                height="138"
+                width="124"
+                height="124"
                 class="beaver-art beaver-hero"
               />
+              <span class="hero-guardian-label">GUARDIAN &bull; ACTIVE</span>
             </div>
           </div>
+
+          <div class="hero-flow-arrow" aria-hidden="true">&darr; YOUR AUTOMATION</div>
 
           <div class="stage-footer">
             <span><strong>Status:</strong> Your automation is running. You own it.</span>
@@ -244,7 +259,26 @@
                 <div class="calc-stat-label">Estimated Annual Savings</div>
                 <div class="calc-stat-val" id="annualSavings">$3,456 / yr</div>
               </div>
-              <span class="stage-pill">~$12/mo VPS</span>
+            </div>
+
+            <div class="savings-story-strip" aria-hidden="true">
+              <div class="savings-node savings-node-old">
+                <span>SaaS Rent</span>
+                <strong id="calcFlowBill">$300/mo</strong>
+              </div>
+              <span class="savings-arrow">&rarr;</span>
+              <img
+                src="./assets/character/beaver-savings.svg?v=beaver2"
+                alt=""
+                width="60"
+                height="53"
+                class="beaver-art beaver-savings"
+              />
+              <span class="savings-arrow">&rarr;</span>
+              <div class="savings-node savings-node-new">
+                <span>Your VPS</span>
+                <strong>~$12/mo</strong>
+              </div>
             </div>
 
             <div class="calc-payback-box">
@@ -318,28 +352,40 @@
               <div class="mig-kicker">RENTED SAAS</div>
               <div class="mig-title">Zapier / Make</div>
               <div class="mig-pill-bad">$300–$1,000+/mo</div>
+              <div class="mig-nodes-row" aria-hidden="true">
+                <span class="mig-node-chip old">Webhook</span>
+                <span class="mig-node-chip old">CRM Sync</span>
+              </div>
               <div class="mig-note">Per-task metering &amp; caps</div>
             </div>
 
             <div class="mig-track-col">
-              <div class="mig-beaver-mover">
-                <img
-                  src="./assets/character/beaver-migrating.svg?v=beaver2"
-                  alt=""
-                  aria-hidden="true"
-                  width="108"
-                  height="96"
-                  class="beaver-art beaver-mig"
-                />
+              <div class="mig-track-header">MOVING YOUR WORKFLOWS</div>
+              <div class="mig-track-rail">
+                <span class="mig-rail-line" aria-hidden="true"></span>
+                <div class="mig-beaver-mover">
+                  <img
+                    src="./assets/character/beaver-migrating.svg?v=beaver2"
+                    alt=""
+                    aria-hidden="true"
+                    width="108"
+                    height="96"
+                    class="beaver-art beaver-mig"
+                  />
+                </div>
+                <span class="mig-rail-arrow" aria-hidden="true">&rarr;</span>
               </div>
-              <div class="mig-track-line" aria-hidden="true"></div>
-              <div class="mig-track-label">Workflows rebuilt &amp; tested &bull; 3–5 days</div>
+              <div class="mig-track-label">Rebuilt &amp; tested &bull; 3–5 business days</div>
             </div>
 
             <div class="mig-card mig-card-to">
               <div class="mig-kicker-ok"><span class="status-dot pulse" aria-hidden="true"></span>YOUR CLOUD ACCOUNT</div>
               <div class="mig-title">OwnStack n8n</div>
               <div class="mig-pill-ok">~$12/mo VPS</div>
+              <div class="mig-nodes-row" aria-hidden="true">
+                <span class="mig-node-chip new">Webhook</span>
+                <span class="mig-node-chip new">CRM Sync</span>
+              </div>
               <div class="mig-note">Unlimited internal runs</div>
             </div>
           </div>
@@ -412,6 +458,24 @@
             </p>
           </div>
           <span class="voice-note">Your stack. Your account. Your automation.</span>
+        </div>
+
+        <!-- Compact Monitoring Strip on Tablet/Mobile (<=960px) -->
+        <div class="arch-monitor-strip reveal" aria-hidden="true">
+          <div class="arch-monitor-strip-flow">
+            <span>Caddy</span> &rarr; <span>n8n</span> &rarr; <span>Redis</span> &rarr; <span>PostgreSQL</span> &rarr; <span>Backups</span> &rarr; <span>Alerts</span>
+          </div>
+          <div class="arch-monitor-strip-beaver">
+            <span class="arch-strip-bus"></span>
+            <img
+              src="./assets/character/beaver-monitoring.svg?v=beaver2"
+              alt=""
+              width="58"
+              height="52"
+              class="beaver-art"
+            />
+            <span class="stage-pill"><span class="status-dot pulse"></span>WATCHED</span>
+          </div>
         </div>
 
         <div class="arch-layout reveal">
@@ -516,7 +580,7 @@
             </div>
           </div>
 
-          <!-- Operator Inspector Panel -->
+          <!-- Operator Inspector Panel with Integrated Monitoring Beaver Diagram -->
           <div class="arch-inspector" aria-live="polite">
             <div class="inspector-top">
               <div>
@@ -529,21 +593,46 @@
               </div>
             </div>
 
-            <!-- Live 7-node Stack Pipeline Map -->
-            <div id="archPipeline" class="arch-pipeline" aria-label="Production stack data flow">
-              <button type="button" class="pipe-node active" data-layer="cloud">Cloud VPS</button>
-              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-              <button type="button" class="pipe-node" data-layer="caddy">Caddy</button>
-              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-              <button type="button" class="pipe-node" data-layer="n8n">n8n</button>
-              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-              <button type="button" class="pipe-node" data-layer="redis">Redis</button>
-              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-              <button type="button" class="pipe-node" data-layer="postgres">PostgreSQL</button>
-              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-              <button type="button" class="pipe-node" data-layer="backups">Backups</button>
-              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
-              <button type="button" class="pipe-node" data-layer="alerts">Alerts</button>
+            <!-- Integrated Vertical Stack Blueprint + Monitoring Beaver -->
+            <div class="arch-blueprint-viz">
+              <div id="archPipeline" class="arch-chain" aria-label="Production stack data flow">
+                <button type="button" class="pipe-node active" data-layer="cloud">Cloud VPS</button>
+                <span class="chain-arrow" aria-hidden="true">&darr;</span>
+                <button type="button" class="pipe-node" data-layer="caddy">Caddy</button>
+                <span class="chain-arrow" aria-hidden="true">&darr;</span>
+                <button type="button" class="pipe-node" data-layer="n8n">n8n</button>
+                <span class="chain-arrow" aria-hidden="true">&darr;</span>
+                <button type="button" class="pipe-node" data-layer="redis">Redis</button>
+                <span class="chain-arrow" aria-hidden="true">&darr;</span>
+                <button type="button" class="pipe-node" data-layer="postgres">PostgreSQL</button>
+                <span class="chain-arrow" aria-hidden="true">&darr;</span>
+                <button type="button" class="pipe-node" data-layer="backups">Backups</button>
+                <span class="chain-arrow" aria-hidden="true">&darr;</span>
+                <button type="button" class="pipe-node" data-layer="alerts">Alerts</button>
+              </div>
+
+              <div class="arch-monitor-bus" aria-hidden="true">
+                <svg width="40" height="14" viewBox="0 0 40 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <line x1="5" y1="7" x2="35" y2="7" stroke="#34D399" stroke-width="1.6" stroke-dasharray="3 3"/>
+                  <polyline points="9,3 4,7 9,11" stroke="#34D399" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="36" cy="7" r="2.6" fill="#34D399"/>
+                </svg>
+              </div>
+
+              <div class="arch-monitor-card" aria-hidden="true">
+                <span class="arch-monitor-tag">
+                  <span class="status-dot pulse"></span>
+                  MONITORED
+                </span>
+                <img
+                  src="./assets/character/beaver-monitoring.svg?v=beaver2"
+                  alt=""
+                  width="82"
+                  height="73"
+                  class="beaver-art beaver-arch"
+                />
+                <span class="arch-monitor-sub">Watching stack &amp; alerts</span>
+              </div>
             </div>
 
             <p id="inspectorDesc" class="inspector-desc">
@@ -633,15 +722,20 @@
             </div>
 
             <div class="backup-visual">
-              <!-- Protecting Beaver with OwnStack shield beside backup checks -->
-              <img
-                src="./assets/character/beaver-protecting.svg?v=beaver2"
-                alt=""
-                aria-hidden="true"
-                width="112"
-                height="100"
-                class="beaver-art beaver-backup"
-              />
+              <div class="protect-source" aria-hidden="true">
+                <img
+                  src="./assets/character/beaver-protecting.svg?v=beaver2"
+                  alt=""
+                  width="104"
+                  height="92"
+                  class="beaver-art beaver-backup"
+                />
+                <span class="protect-caption">Protects what you built.</span>
+              </div>
+
+              <div class="protect-bus" aria-hidden="true">
+                <span class="protect-stem"></span>
+              </div>
 
               <div class="backup-checks">
                 <div class="check-pill">
@@ -843,16 +937,24 @@
             </div>
           </div>
 
-          <!-- Handover Beaver extending the OwnStack ownership key -->
+          <!-- Handover Beaver + Key as conclusion of the 4-step journey -->
           <div class="handover-visual" aria-hidden="true">
-            <img
-              src="./assets/character/beaver-handover.svg?v=beaver2"
-              alt=""
-              width="132"
-              height="117"
-              class="beaver-art beaver-handover"
-            />
-            <span class="handover-tag">YOUR KEY &bull; YOUR ACCOUNT</span>
+            <div class="handover-steps">
+              <span>&#10003; Migrated</span>
+              <span>&#10003; Deployed</span>
+              <span>&#10003; Protected</span>
+            </div>
+            <div class="handover-key-row">
+              <img
+                src="./assets/character/beaver-handover.svg?v=beaver2"
+                alt=""
+                width="126"
+                height="112"
+                class="beaver-art beaver-handover"
+              />
+              <span class="handover-arrow">&rarr;</span>
+              <span class="handover-tag">YOUR KEY &bull; YOUR ACCOUNT</span>
+            </div>
           </div>
         </div>
       </div>
@@ -866,6 +968,6 @@
     </div>
   </footer>
 
-  <script src="./app.js?v=beaver2"></script>
+  <script src="./app.js?v=beaver3"></script>
 </body>
 </html>

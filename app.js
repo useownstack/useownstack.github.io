@@ -27,6 +27,7 @@
   const saasBarLabel = document.getElementById('saasBarLabel');
   const saasBarFill = document.getElementById('saasBarFill');
   const vpsBarFill = document.getElementById('vpsBarFill');
+  const calcFlowBill = document.getElementById('calcFlowBill');
   const presetBtns = document.querySelectorAll('.preset-btn');
 
   const vpsMonthly = 12;
@@ -49,6 +50,7 @@
     }
 
     if (saasBarLabel) saasBarLabel.textContent = '$' + current.toLocaleString() + '/mo';
+    if (calcFlowBill) calcFlowBill.textContent = '$' + current.toLocaleString() + '/mo';
     if (saasBarFill) {
       const pct = Math.min(100, Math.max(12, Math.round((current / 1500) * 100)));
       saasBarFill.style.width = pct + '%';
@@ -248,7 +250,7 @@
           }
         });
       },
-      { threshold: 0.04, rootMargin: '0px 0px -24px 0px' }
+      { threshold: 0.01, rootMargin: '80px 0px 80px 0px' }
     );
     reveals.forEach((el) => observer.observe(el));
   } else {

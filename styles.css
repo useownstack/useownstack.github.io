@@ -493,15 +493,45 @@ h1 {
 
 .hero-diorama-grid {
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 16px;
+  grid-template-columns: 1fr 34px auto;
+  gap: 8px;
   align-items: center;
   padding: 6px 2px;
 }
 
 .hero-stack-col {
   display: grid;
-  gap: 8px;
+  gap: 0;
+}
+
+.hero-stack-stem {
+  width: 2px;
+  height: 10px;
+  margin-left: 22px;
+  background: var(--border-strong);
+}
+
+.hero-link-bridge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.hero-guardian-label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.hero-flow-arrow {
+  margin-top: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--green);
+  letter-spacing: 0.05em;
 }
 
 .hero-stack-block {
@@ -602,39 +632,123 @@ h1 {
 }
 
 .beaver-hero {
-  width: 138px;
+  width: 124px;
+}
+
+.beaver-savings {
+  width: 60px;
+  flex-shrink: 0;
 }
 
 .beaver-mig {
   width: 108px;
 }
 
+.beaver-arch {
+  width: 82px;
+  flex-shrink: 0;
+}
+
 .beaver-backup {
-  width: 112px;
+  width: 104px;
   flex-shrink: 0;
 }
 
 .beaver-handover {
-  width: 132px;
+  width: 126px;
 }
 
 .handover-visual {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 6px;
+  align-items: flex-end;
+  gap: 10px;
   flex-shrink: 0;
+}
+
+.handover-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--green);
+}
+
+.handover-steps span {
+  background: var(--bg-elevated);
+  border: 1px solid var(--green-border);
+  padding: 2px 7px;
+  border-radius: 999px;
+}
+
+.handover-key-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.handover-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  color: var(--accent);
 }
 
 .handover-tag {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   font-weight: 600;
-  color: var(--text-soft);
+  color: var(--text);
+  background: var(--bg-elevated);
+  border: 1px solid var(--accent-border);
+  padding: 5px 10px;
+  border-radius: 7px;
+  white-space: nowrap;
+}
+
+/* Savings Story Strip */
+.savings-story-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
-  padding: 3px 9px;
-  border-radius: 6px;
+  border-radius: 10px;
+}
+
+.savings-node {
+  display: grid;
+  gap: 2px;
+  font-family: var(--font-mono);
+  min-width: 0;
+}
+
+.savings-node span {
+  font-size: 0.66rem;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.savings-node strong {
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.savings-node-old strong {
+  color: #ffa598;
+  text-decoration: line-through;
+}
+
+.savings-node-new strong {
+  color: var(--green);
+}
+
+.savings-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--muted);
 }
 
 .stage-footer {
@@ -984,7 +1098,23 @@ td:nth-child(2) {
   padding: 6px 0;
 }
 
-.mig-track-line {
+.mig-track-header {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: 0.05em;
+}
+
+.mig-track-rail {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  align-items: center;
+  gap: 8px;
+}
+
+.mig-rail-line {
   width: 100%;
   height: 2px;
   background: repeating-linear-gradient(
@@ -992,7 +1122,40 @@ td:nth-child(2) {
     var(--accent) 0 8px,
     transparent 8px 16px
   );
-  opacity: 0.6;
+  opacity: 0.7;
+}
+
+.mig-rail-arrow {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--green);
+  font-weight: 700;
+}
+
+.mig-nodes-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 2px 0;
+}
+
+.mig-node-chip {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 7px;
+  border-radius: 5px;
+}
+
+.mig-node-chip.old {
+  border: 1px dashed var(--border-strong);
+  color: var(--muted);
+  background: var(--surface);
+}
+
+.mig-node-chip.new {
+  border: 1px solid var(--green-border);
+  color: #86efac;
+  background: var(--green-soft);
 }
 
 .mig-beaver-mover {
@@ -1324,15 +1487,100 @@ td:nth-child(2) {
   font-weight: 500;
 }
 
-.arch-pipeline {
-  display: flex;
+.arch-monitor-strip {
+  display: none;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin-bottom: 16px;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
   flex-wrap: wrap;
-  gap: 6px;
-  padding: 10px 12px;
+}
+
+.arch-monitor-strip-flow {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-soft);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 5px;
+}
+
+.arch-monitor-strip-beaver {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arch-strip-bus {
+  width: 18px;
+  height: 2px;
+  background: var(--green);
+  opacity: 0.75;
+}
+
+.arch-blueprint-viz {
+  display: grid;
+  grid-template-columns: auto 42px 1fr;
+  align-items: center;
+  gap: 0;
+  padding: 14px;
   background: var(--bg-elevated);
   border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.arch-chain {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 3px;
+}
+
+.chain-arrow {
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  line-height: 1;
+  color: var(--border-strong);
+}
+
+.arch-monitor-bus {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.arch-monitor-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  padding: 12px 10px;
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
   border-radius: var(--radius-sm);
+}
+
+.arch-monitor-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: #86efac;
+}
+
+.arch-monitor-sub {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  color: var(--muted);
 }
 
 .pipe-node {
@@ -1425,7 +1673,48 @@ td:nth-child(2) {
 .backup-visual {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 0;
+}
+
+.protect-source {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.protect-caption {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+}
+
+.protect-bus {
+  width: 24px;
+  align-self: stretch;
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.protect-bus::before {
+  content: "";
+  width: 12px;
+  height: 2px;
+  background: var(--green);
+  opacity: 0.7;
+}
+
+.protect-stem {
+  width: 2px;
+  height: calc(100% - 28px);
+  border-left: 2px solid var(--border-strong);
+  border-top: 2px solid var(--border-strong);
+  border-bottom: 2px solid var(--border-strong);
+  flex: 1;
 }
 
 .backup-card-head {
@@ -1851,6 +2140,10 @@ footer {
     display: none;
   }
 
+  .arch-monitor-strip {
+    display: flex;
+  }
+
   .stack-item.active .stack-layer {
     border-radius: var(--radius-md) var(--radius-md) 0 0;
   }
@@ -1896,17 +2189,42 @@ footer {
 
   .hero-diorama-grid {
     grid-template-columns: 1fr;
-    gap: 14px;
+    gap: 10px;
+  }
+
+  .hero-link-bridge {
+    transform: rotate(90deg);
+    width: 34px;
+    height: 14px;
+    margin: 10px auto;
   }
 
   .hero-beaver-col {
     flex-direction: row;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 12px;
+    gap: 10px;
   }
 
   .beaver-hero {
     width: 88px;
+  }
+
+  .handover-visual {
+    align-items: center;
+  }
+
+  .handover-steps {
+    justify-content: center;
+  }
+
+  .handover-key-row {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .handover-arrow {
+    transform: rotate(90deg);
   }
 
   .pricing-grid,
@@ -1946,6 +2264,20 @@ footer {
   .backup-visual {
     flex-direction: column;
     align-items: center;
+    gap: 10px;
+  }
+
+  .protect-bus {
+    width: 2px;
+    height: 18px;
+    align-self: center;
+    background: var(--green);
+    opacity: 0.7;
+  }
+
+  .protect-bus::before,
+  .protect-stem {
+    display: none;
   }
 
   .beaver-backup {
