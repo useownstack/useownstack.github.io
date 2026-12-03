@@ -481,15 +481,34 @@ h1 {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  flex-wrap: wrap;
+  gap: 8px 12px;
   font-family: var(--font-mono);
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   color: var(--muted);
 }
 
 .stage-footer strong {
   color: var(--text);
   font-weight: 600;
+}
+
+.stage-pills-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.stage-micro-tag {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  padding: 2px 7px;
+  border-radius: 5px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  color: var(--text-soft);
 }
 
 /* Character Micro-animations */
@@ -514,6 +533,10 @@ h1 {
 
 .crate-slide {
   animation: crateTransfer 4.2s ease-in-out infinite;
+}
+
+.keeper-scan {
+  animation: keeperScan 3s ease-in-out infinite;
 }
 
 /* Savings Calculator */
@@ -718,7 +741,7 @@ input[type="range"]::-moz-range-thumb {
 
 .calc-keeper-wrap {
   flex-shrink: 0;
-  width: 96px;
+  width: 156px;
   text-align: center;
 }
 
@@ -726,7 +749,7 @@ input[type="range"]::-moz-range-thumb {
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: var(--muted);
-  margin-top: 2px;
+  margin-top: 4px;
 }
 
 .calc-payback-box {
@@ -1124,6 +1147,41 @@ td:nth-child(2) {
   font-weight: 500;
 }
 
+.arch-pipeline {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 12px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+}
+
+.pipe-node {
+  font-family: var(--font-mono);
+  font-size: 0.69rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  border-radius: 5px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.pipe-node.active {
+  color: var(--text);
+  border-color: var(--accent-border);
+  background: var(--accent-soft);
+}
+
+.pipe-arrow {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--border-strong);
+}
+
 /* Included 6 Capabilities Grid */
 .capabilities-grid {
   display: grid;
@@ -1328,7 +1386,35 @@ td:nth-child(2) {
 .price-note {
   color: var(--muted);
   font-size: 0.88rem;
+  margin-bottom: 14px;
+}
+
+.price-cue {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
   margin-bottom: 18px;
+  border-radius: 10px;
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.price-cue-copy {
+  display: grid;
+  gap: 2px;
+}
+
+.price-cue-copy strong {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.price-cue-copy span {
+  font-size: 0.8rem;
+  color: var(--muted);
 }
 
 .checklist {
@@ -1567,9 +1653,14 @@ footer {
 }
 
 @keyframes crateTransfer {
-  0%, 12% { transform: translateX(0); opacity: 0.95; }
-  50% { transform: translateX(132px); opacity: 1; }
-  88%, 100% { transform: translateX(264px); opacity: 0.95; }
+  0%, 12% { transform: translateX(0); opacity: 0.96; }
+  50% { transform: translateX(108px); opacity: 1; }
+  88%, 100% { transform: translateX(216px); opacity: 0.96; }
+}
+
+@keyframes keeperScan {
+  0%, 100% { opacity: 0.35; }
+  50% { opacity: 0.85; }
 }
 
 /* Responsive Breakpoints */
@@ -1664,6 +1755,10 @@ footer {
     width: 100%;
   }
 
+  .calc-results-top {
+    flex-wrap: wrap;
+  }
+
   .final-cta-card {
     justify-content: center;
   }
@@ -1695,7 +1790,8 @@ footer {
   .keeper-led,
   .keeper-bob,
   .trace-flow,
-  .crate-slide {
+  .crate-slide,
+  .keeper-scan {
     animation: none !important;
   }
 

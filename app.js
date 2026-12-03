@@ -29,6 +29,7 @@
   const vpsBarFill = document.getElementById('vpsBarFill');
   const keeperCaption = document.getElementById('calcKeeperCaption');
   const keeperMouth = document.getElementById('calcKeeperMouth');
+  const calcSvgBill = document.getElementById('calcSvgBill');
   const presetBtns = document.querySelectorAll('.preset-btn');
 
   const vpsMonthly = 12;
@@ -64,16 +65,18 @@
       btn.classList.toggle('active', Number(btn.dataset.spend) === current);
     });
 
+    if (calcSvgBill) calcSvgBill.textContent = '$' + current.toLocaleString() + '/MO';
+
     if (keeperCaption && keeperMouth) {
       if (current >= 700) {
-        keeperCaption.textContent = 'Whoa. Stop renting.';
-        keeperMouth.setAttribute('d', 'M54 64 h12');
+        keeperCaption.textContent = 'Too much rent.';
+        keeperMouth.setAttribute('d', 'M77 45 h10');
       } else if (current >= 300) {
         keeperCaption.textContent = 'Clean math.';
-        keeperMouth.setAttribute('d', 'M53 63 q7 4 14 0');
+        keeperMouth.setAttribute('d', 'M76 44 q6 3.5 12 0');
       } else {
         keeperCaption.textContent = 'Still pays fast.';
-        keeperMouth.setAttribute('d', 'M54 63 q6 3 12 0');
+        keeperMouth.setAttribute('d', 'M77 44 q5 2.5 10 0');
       }
     }
   }
@@ -155,6 +158,7 @@
 
   const stackItems = document.querySelectorAll('.stack-item');
   const layerButtons = document.querySelectorAll('.stack-layer');
+  const pipeNodes = document.querySelectorAll('#archPipeline .pipe-node');
   const inspectorBadge = document.getElementById('inspectorBadge');
   const inspectorTitle = document.getElementById('inspectorTitle');
   const inspectorDesc = document.getElementById('inspectorDesc');
@@ -197,6 +201,10 @@
       const isActive = btn.dataset.layer === key;
       btn.classList.toggle('active', isActive);
       btn.setAttribute('aria-pressed', String(isActive));
+    });
+
+    pipeNodes.forEach((node) => {
+      node.classList.toggle('active', node.dataset.layer === key);
     });
 
     if (inspectorBadge) inspectorBadge.textContent = data.badge;

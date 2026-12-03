@@ -17,10 +17,10 @@
       <a href="#" class="brand" aria-label="OwnStack Home">
         <span class="brand-mark" aria-hidden="true">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="14.5" width="18" height="6" rx="2" fill="#1F2838" stroke="#47556E" stroke-width="1.3"/>
-            <rect x="4" y="10.2" width="16" height="3.1" rx="1.4" fill="#FF6D5A"/>
-            <rect x="3" y="3.5" width="18" height="5.5" rx="2" fill="#181F2C" stroke="#47556E" stroke-width="1.3"/>
-            <circle cx="17.5" cy="6.25" r="1.25" fill="#34D399"/>
+            <path d="M3 15.5C3 14.4 3.9 13.5 5 13.5H19C20.1 13.5 21 14.4 21 15.5V18C21 19.38 19.88 20.5 18.5 20.5H5.5C4.12 20.5 3 19.38 3 18V15.5Z" fill="#1A212E" stroke="#47556E" stroke-width="1.2"/>
+            <rect x="4" y="10.1" width="16" height="2.4" rx="1.2" fill="#FF6D5A"/>
+            <path d="M3 7.5C3 5.29 4.79 3.5 7 3.5H17C19.21 3.5 21 5.29 21 7.5V7.8C21 8.68 20.28 9.4 19.4 9.4H4.6C3.72 9.4 3 8.68 3 7.8V7.5Z" fill="#232C3C" stroke="#53637F" stroke-width="1.2"/>
+            <circle cx="17.8" cy="6.45" r="1.2" fill="#34D399"/>
           </svg>
         </span>
         <span>OwnStack</span>
@@ -98,45 +98,51 @@
               <span class="status-dot pulse" aria-hidden="true"></span>
               automations.yourcompany.com
             </span>
-            <span class="stage-pill">RUNNING &bull; YOUR ACCOUNT</span>
+            <span class="stage-pill">
+              <span class="status-dot pulse" aria-hidden="true"></span>
+              RUNNING
+            </span>
           </div>
 
           <svg class="hero-diorama" viewBox="0 0 440 310" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="OwnStack guardian seated beside Caddy, n8n queue workers, and PostgreSQL + Redis stack">
             <defs>
-              <linearGradient id="heroBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2A3344"/>
-                <stop offset="100%" stop-color="#141923"/>
+              <linearGradient id="heroShellGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2E384B"/>
+                <stop offset="100%" stop-color="#171D28"/>
+              </linearGradient>
+              <linearGradient id="heroPlinthGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#212836"/>
+                <stop offset="100%" stop-color="#12161F"/>
               </linearGradient>
               <linearGradient id="heroOrangeGrad" x1="0" y1="0" x2="1" y2="0">
                 <stop offset="0%" stop-color="#FF6D5A"/>
-                <stop offset="100%" stop-color="#FF8E6E"/>
+                <stop offset="100%" stop-color="#FF8C73"/>
               </linearGradient>
               <linearGradient id="heroBlockGrad" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stop-color="#1C2331"/>
                 <stop offset="100%" stop-color="#121722"/>
               </linearGradient>
               <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
-                <stop offset="0%" stop-color="#FF6D5A" stop-opacity="0.22"/>
+                <stop offset="0%" stop-color="#FF6D5A" stop-opacity="0.20"/>
                 <stop offset="100%" stop-color="#FF6D5A" stop-opacity="0"/>
               </radialGradient>
             </defs>
 
             <!-- Subtle ambient backdrop -->
-            <circle cx="315" cy="145" r="115" fill="url(#heroGlow)"/>
+            <circle cx="322" cy="160" r="115" fill="url(#heroGlow)"/>
 
-            <!-- Ground plane -->
-            <ellipse cx="148" cy="268" rx="118" ry="12" fill="#05070A" opacity="0.8"/>
-            <ellipse cx="326" cy="266" rx="74" ry="11" fill="#05070A" opacity="0.85"/>
+            <!-- Ground shadows -->
+            <ellipse cx="148" cy="274" rx="118" ry="11" fill="#05070A" opacity="0.82"/>
+            <ellipse cx="328" cy="272" rx="68" ry="10" fill="#05070A" opacity="0.88"/>
 
-            <!-- Connection traces between Stack & Keeper -->
-            <path d="M236 105 H285 V150" stroke="#323F56" stroke-width="1.5"/>
-            <path d="M236 105 H285 V150" stroke="#34D399" stroke-width="1.5" class="trace-flow" opacity="0.75"/>
-            <path d="M236 172 H270" stroke="#323F56" stroke-width="1.5"/>
-            <path d="M236 238 H284 V212" stroke="#323F56" stroke-width="1.5"/>
-            <path d="M236 238 H284 V212" stroke="#FF6D5A" stroke-width="1.5" class="trace-flow" opacity="0.75"/>
+            <!-- Connection traces between Stack & Guardian -->
+            <path d="M236 104 H284 V152" stroke="#2D374B" stroke-width="1.5"/>
+            <path d="M236 104 H284 V152" stroke="#34D399" stroke-width="1.5" class="trace-flow" opacity="0.72"/>
+            <path d="M236 172 H274" stroke="#2D374B" stroke-width="1.5"/>
+            <path d="M236 242 H284 V216" stroke="#2D374B" stroke-width="1.5"/>
+            <path d="M236 242 H284 V216" stroke="#FF6D5A" stroke-width="1.5" class="trace-flow" opacity="0.72"/>
 
             <!-- Infrastructure Stack Blocks (Left) -->
-            <!-- Block 1: Caddy Edge -->
             <g>
               <rect x="24" y="76" width="212" height="54" rx="10" fill="url(#heroBlockGrad)" stroke="#334056" stroke-width="1.4"/>
               <rect x="34" y="88" width="6" height="30" rx="3" fill="#60A5FA"/>
@@ -145,10 +151,8 @@
               <circle cx="216" cy="103" r="4" fill="#34D399" class="keeper-led"/>
             </g>
 
-            <!-- Vertical connector -->
             <line x1="130" y1="130" x2="130" y2="144" stroke="#465775" stroke-width="2"/>
 
-            <!-- Block 2: n8n Main + Worker (OwnStack Orange Accent) -->
             <g>
               <rect x="24" y="144" width="212" height="58" rx="10" fill="url(#heroBlockGrad)" stroke="#FF6D5A" stroke-opacity="0.6" stroke-width="1.5"/>
               <rect x="34" y="156" width="6" height="34" rx="3" fill="url(#heroOrangeGrad)"/>
@@ -158,10 +162,8 @@
               <text x="201" y="172.5" text-anchor="middle" fill="#FFA598" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">2x</text>
             </g>
 
-            <!-- Vertical connector -->
             <line x1="130" y1="202" x2="130" y2="216" stroke="#465775" stroke-width="2"/>
 
-            <!-- Block 3: Postgres + Redis + Backups -->
             <g>
               <rect x="24" y="216" width="212" height="54" rx="10" fill="url(#heroBlockGrad)" stroke="#334056" stroke-width="1.4"/>
               <rect x="34" y="228" width="6" height="30" rx="3" fill="#34D399"/>
@@ -170,59 +172,60 @@
               <circle cx="216" cy="243" r="4" fill="#34D399"/>
             </g>
 
-            <!-- OwnStack Keeper Character (Right, guarding stack) -->
-            <g transform="translate(262, 92)">
+            <!-- OwnStack Monolith Guardian (Pose 1: Running / Healthy, calm beside stack) -->
+            <g transform="translate(268, 108)">
               <g class="keeper-bob">
-              <!-- Floating telemetry pill above Keeper -->
-              <rect x="-8" y="-36" width="152" height="24" rx="12" fill="#131822" stroke="#323F56" stroke-width="1.2"/>
-              <circle cx="6" cy="-24" r="3.5" fill="#34D399" class="keeper-led"/>
-              <text x="16" y="-20.5" fill="#D2D7E0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">I've got your stack.</text>
+                <!-- Floating quiet voice pill -->
+                <rect x="-12" y="-40" width="152" height="24" rx="12" fill="#131822" stroke="#323F56" stroke-width="1.2"/>
+                <circle cx="2" cy="-28" r="3.2" fill="#34D399" class="keeper-led"/>
+                <text x="12" y="-24.5" fill="#D2D7E0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">I've got your stack.</text>
 
-              <!-- Side magnetic clamp pads (at rest) -->
-              <rect x="6" y="88" width="10" height="30" rx="5" fill="#1B2230" stroke="#3A475F" stroke-width="1.3"/>
-              <rect x="112" y="88" width="10" height="30" rx="5" fill="#1B2230" stroke="#3A475F" stroke-width="1.3"/>
+                <!-- Sleek tucked magnetic stabilizer pucks -->
+                <rect x="4" y="88" width="9" height="28" rx="4.5" fill="#1B2230" stroke="#3A475F" stroke-width="1.2"/>
+                <rect x="107" y="88" width="9" height="28" rx="4.5" fill="#1B2230" stroke="#3A475F" stroke-width="1.2"/>
 
-              <!-- Base feet pads -->
-              <rect x="28" y="160" width="22" height="8" rx="4" fill="#141923" stroke="#334056" stroke-width="1.2"/>
-              <rect x="78" y="160" width="22" height="8" rx="4" fill="#141923" stroke="#334056" stroke-width="1.2"/>
+                <!-- Grounded Lower Plinth (OwnStack bottom block DNA) -->
+                <path d="M16 94C16 84.06 24.06 76 34 76H86C95.94 76 104 84.06 104 94V132C104 144.15 94.15 154 82 154H38C25.85 154 16 144.15 16 132V94Z" fill="url(#heroPlinthGrad)" stroke="#3D4B63" stroke-width="1.5"/>
+                <!-- Recessed telemetry plate & machined vents -->
+                <rect x="29" y="92" width="62" height="30" rx="8" fill="#0B0E14" stroke="#252F42" stroke-width="1.1"/>
+                <text x="60" y="110.5" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">VPS &bull; $12/mo</text>
+                <rect x="40" y="135" width="10" height="3" rx="1.5" fill="#334056"/>
+                <rect x="55" y="135" width="10" height="3" rx="1.5" fill="#334056"/>
+                <rect x="70" y="135" width="10" height="3" rx="1.5" fill="#334056"/>
 
-              <!-- Lower Chassis -->
-              <rect x="18" y="88" width="92" height="74" rx="16" fill="url(#heroBodyGrad)" stroke="#3E4A61" stroke-width="1.6"/>
-              <!-- Subtle chassis panel & vent lines -->
-              <rect x="30" y="106" width="68" height="32" rx="8" fill="#10141D" stroke="#283244" stroke-width="1.2"/>
-              <text x="64" y="125" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">VPS &bull; $12/mo</text>
-              <rect x="42" y="148" width="12" height="3" rx="1.5" fill="#334056"/>
-              <rect x="58" y="148" width="12" height="3" rx="1.5" fill="#334056"/>
-              <rect x="74" y="148" width="12" height="3" rx="1.5" fill="#334056"/>
+                <!-- Signature OwnStack Orange Core Seam -->
+                <rect x="20" y="61" width="80" height="11" rx="5.5" fill="url(#heroOrangeGrad)"/>
+                <line x1="28" y1="63.5" x2="92" y2="63.5" stroke="#FFC2B8" stroke-opacity="0.55" stroke-width="1.1" stroke-linecap="round"/>
 
-              <!-- OwnStack Orange Signature Layer Band -->
-              <rect x="22" y="70" width="84" height="14" rx="6" fill="url(#heroOrangeGrad)"/>
-              <line x1="30" y1="73" x2="98" y2="73" stroke="#FFA598" stroke-width="1.2" stroke-linecap="round" opacity="0.65"/>
+                <!-- Upper Chamfered Dome Shell (OwnStack top block DNA) -->
+                <path d="M14 26C14 11.64 25.64 0 40 0H80C94.36 0 106 11.64 106 26V47C106 53.08 101.08 58 95 58H25C18.92 58 14 53.08 14 47V26Z" fill="url(#heroShellGrad)" stroke="#485772" stroke-width="1.5"/>
+                <!-- Top specular bevel highlight -->
+                <path d="M32 4H88" stroke="#FFFFFF" stroke-opacity="0.16" stroke-width="1.5" stroke-linecap="round"/>
 
-              <!-- Upper Head / Visor Module -->
-              <rect x="16" y="4" width="96" height="63" rx="18" fill="url(#heroBodyGrad)" stroke="#43516A" stroke-width="1.6"/>
-              <!-- Top bevel highlight -->
-              <line x1="32" y1="8" x2="96" y2="8" stroke="#FFFFFF" stroke-opacity="0.14" stroke-width="1.5" stroke-linecap="round"/>
+                <!-- Recessed Obsidian Glass Visor -->
+                <rect x="24" y="12" width="72" height="36" rx="11" fill="#07090E" stroke="#283244" stroke-width="1.2"/>
+                <!-- Subtle glass sheen -->
+                <polygon points="28,15 48,15 34,45 26,45" fill="#FFFFFF" opacity="0.04"/>
 
-              <!-- Recessed Dark Visor Screen -->
-              <rect x="26" y="15" width="76" height="41" rx="11" fill="#080A0F" stroke="#283244" stroke-width="1.2"/>
+                <!-- Calm directional eyes (looking slightly left toward the stack) -->
+                <rect x="37" y="25" width="12" height="6.5" rx="3.25" fill="#F4F4F0" class="keeper-eye"/>
+                <rect x="63" y="25" width="12" height="6.5" rx="3.25" fill="#F4F4F0" class="keeper-eye"/>
+                <path d="M51 38 q6 3 12 0" stroke="#94A0B4" stroke-width="1.6" stroke-linecap="round" fill="none"/>
 
-              <!-- Minimal Geometric Eyes -->
-              <rect x="41" y="29" width="14" height="7" rx="3.5" fill="#F4F4F0" class="keeper-eye"/>
-              <rect x="69" y="29" width="14" height="7" rx="3.5" fill="#F4F4F0" class="keeper-eye"/>
-              <!-- Subtle calm smile arc -->
-              <path d="M55 44 q7 4 14 0" stroke="#94A0B4" stroke-width="1.8" stroke-linecap="round" fill="none"/>
-
-              <!-- Corner Emerald Health Indicator -->
-              <circle cx="94" cy="23" r="5" fill="#34D399" fill-opacity="0.2"/>
-              <circle cx="94" cy="23" r="2.6" fill="#34D399" class="keeper-led"/>
+                <!-- Emerald Health LED on upper chamfer -->
+                <circle cx="91" cy="18" r="4.5" fill="#34D399" fill-opacity="0.18"/>
+                <circle cx="91" cy="18" r="2.3" fill="#34D399" class="keeper-led"/>
               </g>
             </g>
           </svg>
 
           <div class="stage-footer">
             <span><strong>Status:</strong> Your automation is running. You own it.</span>
-            <span>Queue Mode &bull; Off-Site Backups</span>
+            <div class="stage-pills-row">
+              <span class="stage-micro-tag">YOUR ACCOUNT</span>
+              <span class="stage-micro-tag">QUEUE MODE</span>
+              <span class="stage-micro-tag">BACKUPS ON</span>
+            </div>
           </div>
         </div>
       </div>
@@ -300,26 +303,50 @@
                 <div class="calc-stat-val" id="annualSavings">$3,456 / yr</div>
               </div>
 
-              <!-- OwnStack Keeper reacting next to savings readout -->
+              <!-- OwnStack Monolith Guardian (Pose 2: Looking at SaaS bill -> pointing to ~$12/mo) -->
               <div class="calc-keeper-wrap" aria-hidden="true">
-                <svg width="96" height="86" viewBox="0 0 120 108" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <svg width="156" height="94" viewBox="0 0 180 106" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <defs>
-                    <linearGradient id="calcBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stop-color="#2A3344"/>
-                      <stop offset="100%" stop-color="#141923"/>
+                    <linearGradient id="calcShellGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#2E384B"/>
+                      <stop offset="100%" stop-color="#171D28"/>
+                    </linearGradient>
+                    <linearGradient id="calcPlinthGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stop-color="#212836"/>
+                      <stop offset="100%" stop-color="#12161F"/>
                     </linearGradient>
                   </defs>
-                  <ellipse cx="60" cy="99" rx="34" ry="5" fill="#07090D" opacity="0.8"/>
-                  <rect x="24" y="58" width="72" height="36" rx="11" fill="url(#calcBodyGrad)" stroke="#3E4A61" stroke-width="1.5"/>
-                  <rect x="34" y="68" width="52" height="16" rx="5" fill="#0D1118" stroke="#283244" stroke-width="1"/>
-                  <text x="60" y="79" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700">~$12/mo</text>
-                  <rect x="28" y="46" width="64" height="9" rx="4" fill="#FF6D5A"/>
-                  <rect x="22" y="6" width="76" height="38" rx="13" fill="url(#calcBodyGrad)" stroke="#43516A" stroke-width="1.5"/>
-                  <rect x="30" y="13" width="60" height="24" rx="8" fill="#080A0F" stroke="#283244" stroke-width="1"/>
-                  <rect x="42" y="20" width="10" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
-                  <rect x="64" y="20" width="10" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
-                  <path id="calcKeeperMouth" d="M53 63 q7 4 14 0" transform="translate(0,-34)" stroke="#94A0B4" stroke-width="1.6" stroke-linecap="round" fill="none"/>
-                  <circle cx="82" cy="19" r="2.2" fill="#34D399" class="keeper-led"/>
+
+                  <!-- Ground plane -->
+                  <ellipse cx="90" cy="96" rx="76" ry="5" fill="#07090D" opacity="0.8"/>
+
+                  <!-- Left: Tall SaaS bill stack -->
+                  <rect x="2" y="10" width="52" height="76" rx="8" fill="#131822" stroke="#FF6D5A" stroke-opacity="0.5" stroke-width="1.3"/>
+                  <rect x="2" y="10" width="52" height="10" rx="4" fill="#FF6D5A" fill-opacity="0.22"/>
+                  <text x="28" y="38" text-anchor="middle" fill="#FFA598" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700" id="calcSvgBill">$300/MO</text>
+                  <line x1="11" y1="49" x2="45" y2="49" stroke="#2D374B" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="11" y1="57" x2="39" y2="57" stroke="#2D374B" stroke-width="2" stroke-linecap="round"/>
+                  <line x1="11" y1="65" x2="42" y2="65" stroke="#2D374B" stroke-width="2" stroke-linecap="round"/>
+                  <text x="28" y="78" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="7">RENT</text>
+
+                  <!-- Right: Compact OwnStack VPS block -->
+                  <rect x="122" y="50" width="56" height="36" rx="8" fill="#0F171A" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.4"/>
+                  <text x="150" y="66" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">~$12/MO</text>
+                  <text x="150" y="78" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="7">OWNED</text>
+
+                  <!-- Center: Guardian glancing left at bill, pointing right to ~$12/mo -->
+                  <path d="M60 66C60 61 64 57 69 57H95C100 57 104 61 104 66V80C104 85 100 89 95 89H69C64 89 60 85 60 80V66Z" fill="url(#calcPlinthGrad)" stroke="#3D4B63" stroke-width="1.3"/>
+                  <rect x="62" y="50" width="40" height="6" rx="3" fill="#FF6D5A"/>
+                  <path d="M58 29C58 21.8 63.8 16 71 16H93C100.2 16 106 21.8 106 29V42C106 45.9 102.9 49 99 49H65C61.1 49 58 45.9 58 42V29Z" fill="url(#calcShellGrad)" stroke="#485772" stroke-width="1.3"/>
+                  <rect x="63" y="22" width="38" height="24" rx="7" fill="#07090E" stroke="#283244" stroke-width="1"/>
+                  <!-- Eyes glancing sideways left toward the SaaS bill -->
+                  <rect x="68" y="30" width="7.5" height="4.5" rx="2.2" fill="#F4F4F0" class="keeper-eye"/>
+                  <rect x="81" y="30" width="7.5" height="4.5" rx="2.2" fill="#F4F4F0" class="keeper-eye"/>
+                  <path id="calcKeeperMouth" d="M76 44 q6 3.5 12 0" stroke="#94A0B4" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+                  <circle cx="98" cy="25" r="2" fill="#34D399" class="keeper-led"/>
+
+                  <!-- Right magnetic puck gesturing toward ~$12/mo -->
+                  <rect x="107" y="64" width="11" height="6" rx="3" fill="#FF6D5A"/>
                 </svg>
                 <div id="calcKeeperCaption" class="calc-keeper-caption">Clean math.</div>
               </div>
@@ -389,18 +416,22 @@
           <span class="voice-note">3–5 business days</span>
         </div>
 
-        <!-- Visual Migration Schematic with OwnStack Keeper transferring workflow crates -->
+        <!-- Visual Migration Schematic with OwnStack Guardian physically guiding workflow blocks -->
         <div class="migration-stage reveal">
-          <svg class="migration-svg" viewBox="0 0 820 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Migration diagram showing workflows moving from Zapier or Make to your own OwnStack server">
+          <svg class="migration-svg" viewBox="0 0 820 185" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Migration diagram showing OwnStack guardian moving workflows from Zapier or Make to your own OwnStack server">
             <defs>
-              <linearGradient id="migBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2A3344"/>
-                <stop offset="100%" stop-color="#141923"/>
+              <linearGradient id="migShellGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2E384B"/>
+                <stop offset="100%" stop-color="#171D28"/>
+              </linearGradient>
+              <linearGradient id="migPlinthGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#212836"/>
+                <stop offset="100%" stop-color="#12161F"/>
               </linearGradient>
             </defs>
 
             <!-- Left Zone: Zapier / Make -->
-            <rect x="14" y="24" width="210" height="136" rx="14" fill="#0E1218" stroke="#323F56" stroke-dasharray="5 5" stroke-width="1.5"/>
+            <rect x="14" y="24" width="200" height="136" rx="14" fill="#0E1218" stroke="#323F56" stroke-dasharray="5 5" stroke-width="1.5"/>
             <text x="34" y="52" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">RENTED SAAS</text>
             <text x="34" y="76" fill="#F4F4F0" font-family="Inter, sans-serif" font-size="17" font-weight="700">Zapier / Make</text>
             <rect x="34" y="92" width="128" height="24" rx="6" fill="#FF6D5A" fill-opacity="0.12" stroke="#FF6D5A" stroke-opacity="0.35"/>
@@ -408,36 +439,41 @@
             <text x="34" y="138" fill="#94A0B4" font-family="Inter, sans-serif" font-size="12">Per-task metering &amp; caps</text>
 
             <!-- Bridge Track -->
-            <line x1="234" y1="92" x2="586" y2="92" stroke="#283244" stroke-width="3" stroke-linecap="round"/>
-            <line x1="234" y1="92" x2="586" y2="92" stroke="#FF6D5A" stroke-width="2" stroke-linecap="round" class="trace-flow" opacity="0.65"/>
+            <line x1="224" y1="112" x2="596" y2="112" stroke="#283244" stroke-width="3" stroke-linecap="round"/>
+            <line x1="224" y1="112" x2="596" y2="112" stroke="#FF6D5A" stroke-width="2" stroke-linecap="round" class="trace-flow" opacity="0.65"/>
+            <text x="410" y="148" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="10">3–5 DAY TURNAROUND &bull; ZERO DATA LOSS</text>
 
-            <!-- Animated Workflow Crate moving across -->
+            <!-- Pose 3: Guardian physically moving/guiding workflow blocks across the bridge -->
             <g class="crate-slide">
-              <rect x="242" y="58" width="96" height="44" rx="8" fill="#19202D" stroke="#FF6D5A" stroke-width="1.4"/>
-              <text x="290" y="77" text-anchor="middle" fill="#F4F4F0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Workflows</text>
-              <text x="290" y="92" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9.5">rebuilt &amp; tested</text>
-            </g>
+              <!-- Guardian leaning forward in motion -->
+              <g transform="translate(232, 34) rotate(5 26 42)">
+                <path d="M8 48C8 42.5 12.5 38 18 38H38C43.5 38 48 42.5 48 48V64C48 69.5 43.5 74 38 74H18C12.5 74 8 69.5 8 64V48Z" fill="url(#migPlinthGrad)" stroke="#3D4B63" stroke-width="1.4"/>
+                <rect x="10" y="30" width="36" height="6" rx="3" fill="#FF6D5A"/>
+                <path d="M6 12C6 5.4 11.4 0 18 0H38C44.6 0 50 5.4 50 12V22C50 25.3 47.3 28 44 28H12C8.7 28 6 25.3 6 22V12Z" fill="url(#migShellGrad)" stroke="#485772" stroke-width="1.4"/>
+                <rect x="12" y="6" width="34" height="17" rx="5" fill="#07090E"/>
+                <!-- Eyes locked right toward destination -->
+                <rect x="24" y="12" width="7" height="4" rx="2" fill="#F4F4F0" class="keeper-eye"/>
+                <rect x="35" y="12" width="7" height="4" rx="2" fill="#F4F4F0" class="keeper-eye"/>
+                <circle cx="42" cy="8" r="2" fill="#34D399" class="keeper-led"/>
+                <!-- Forward magnetic push puck -->
+                <rect x="49" y="45" width="9" height="10" rx="4" fill="#FF6D5A"/>
+              </g>
 
-            <!-- OwnStack Keeper supervising center bridge -->
-            <g transform="translate(368, 108)">
-              <rect x="0" y="24" width="84" height="36" rx="10" fill="url(#migBodyGrad)" stroke="#3E4A61" stroke-width="1.3"/>
-              <rect x="4" y="16" width="76" height="7" rx="3.5" fill="#FF6D5A"/>
-              <rect x="8" y="-14" width="68" height="28" rx="9" fill="url(#migBodyGrad)" stroke="#43516A" stroke-width="1.3"/>
-              <rect x="14" y="-8" width="56" height="16" rx="5" fill="#080A0F"/>
-              <rect x="25" y="-3" width="8" height="4" rx="2" fill="#F4F4F0" class="keeper-eye"/>
-              <rect x="46" y="-3" width="8" height="4" rx="2" fill="#F4F4F0" class="keeper-eye"/>
-              <circle cx="63" cy="-2" r="2" fill="#34D399" class="keeper-led"/>
-              <text x="42" y="46" text-anchor="middle" fill="#D2D7E0" font-family="JetBrains Mono, monospace" font-size="9">MIGRATING</text>
+              <!-- Workflow Crate being guided -->
+              <rect x="290" y="54" width="92" height="50" rx="8" fill="#19202D" stroke="#FF6D5A" stroke-width="1.4"/>
+              <rect x="298" y="62" width="16" height="4" rx="2" fill="#FF6D5A"/>
+              <text x="336" y="79" text-anchor="middle" fill="#F4F4F0" font-family="JetBrains Mono, monospace" font-size="10.5" font-weight="600">Workflows</text>
+              <text x="336" y="94" text-anchor="middle" fill="#34D399" font-family="JetBrains Mono, monospace" font-size="9">rebuilt &amp; tested</text>
             </g>
 
             <!-- Right Zone: OwnStack VPS -->
-            <rect x="596" y="24" width="210" height="136" rx="14" fill="#131822" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.6"/>
-            <circle cx="620" cy="48" r="4" fill="#34D399" class="keeper-led"/>
-            <text x="632" y="52" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">YOUR CLOUD ACCOUNT</text>
-            <text x="616" y="76" fill="#F4F4F0" font-family="Inter, sans-serif" font-size="17" font-weight="700">OwnStack n8n</text>
-            <rect x="616" y="92" width="126" height="24" rx="6" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.35"/>
-            <text x="626" y="108" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11">~$12/mo VPS</text>
-            <text x="616" y="138" fill="#D2D7E0" font-family="Inter, sans-serif" font-size="12">Unlimited internal runs</text>
+            <rect x="606" y="24" width="200" height="136" rx="14" fill="#131822" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.6"/>
+            <circle cx="628" cy="48" r="4" fill="#34D399" class="keeper-led"/>
+            <text x="640" y="52" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600">YOUR CLOUD ACCOUNT</text>
+            <text x="624" y="76" fill="#F4F4F0" font-family="Inter, sans-serif" font-size="17" font-weight="700">OwnStack n8n</text>
+            <rect x="624" y="92" width="126" height="24" rx="6" fill="#34D399" fill-opacity="0.12" stroke="#34D399" stroke-opacity="0.35"/>
+            <text x="634" y="108" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="11">~$12/mo VPS</text>
+            <text x="624" y="138" fill="#D2D7E0" font-family="Inter, sans-serif" font-size="12">Unlimited internal runs</text>
           </svg>
 
           <!-- Mobile-native vertical Migration layout (<=720px) -->
@@ -452,14 +488,14 @@
             <div class="mig-bridge">
               <div class="mig-line"></div>
               <div class="mig-keeper-pill">
-                <svg width="34" height="32" viewBox="0 0 88 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                  <rect x="14" y="46" width="60" height="28" rx="9" fill="#1B2230" stroke="#3E4A61" stroke-width="2"/>
-                  <rect x="18" y="37" width="52" height="6.5" rx="3" fill="#FF6D5A"/>
-                  <rect x="12" y="6" width="64" height="29" rx="10" fill="#1B2230" stroke="#43516A" stroke-width="2"/>
-                  <rect x="19" y="12" width="50" height="17" rx="5" fill="#080A0F"/>
-                  <rect x="30" y="18" width="8" height="4" rx="2" fill="#F4F4F0"/>
-                  <rect x="48" y="18" width="8" height="4" rx="2" fill="#F4F4F0"/>
-                  <circle cx="63" cy="17" r="2.2" fill="#34D399"/>
+                <svg width="36" height="34" viewBox="0 0 88 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                  <path d="M16 48C16 42 21 37 27 37H61C67 37 72 42 72 48V64C72 70.6 66.6 76 60 76H28C21.4 76 16 70.6 16 64V48Z" fill="#1B2230" stroke="#3E4A61" stroke-width="2"/>
+                  <rect x="19" y="29" width="50" height="6" rx="3" fill="#FF6D5A"/>
+                  <path d="M14 14C14 6.3 20.3 0 28 0H60C67.7 0 74 6.3 74 14V21C74 24.3 71.3 27 68 27H20C16.7 27 14 24.3 14 21V14Z" fill="#252F42" stroke="#485772" stroke-width="2"/>
+                  <rect x="21" y="7" width="46" height="15" rx="5" fill="#07090E"/>
+                  <rect x="33" y="12" width="7" height="4" rx="2" fill="#F4F4F0"/>
+                  <rect x="48" y="12" width="7" height="4" rx="2" fill="#F4F4F0"/>
+                  <circle cx="62" cy="9" r="2.2" fill="#34D399"/>
                 </svg>
                 <div>
                   <strong>Workflows migrated</strong>
@@ -600,34 +636,61 @@
             </div>
           </div>
 
-          <!-- Operator / Keeper Inspector Panel -->
+          <!-- Operator / Keeper Inspector Panel (Pose 4: Inspecting infrastructure) -->
           <div class="arch-inspector" aria-live="polite">
             <div class="inspector-top">
               <div>
                 <div class="inspector-badge">
                   <span class="status-dot pulse" aria-hidden="true"></span>
                   <span id="inspectorBadge">LAYER 01 &bull; OWNERSHIP</span>
+                  <span style="color: var(--muted);">&bull; HEALTHY</span>
                 </div>
                 <h3 id="inspectorTitle" class="inspector-title">Your Own Cloud VPS (Hetzner / DO / AWS)</h3>
               </div>
 
-              <!-- Keeper Operator Emblem -->
-              <svg width="78" height="72" viewBox="0 0 96 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <!-- Pose 4: Guardian tilted toward stack in inspection mode -->
+              <svg width="92" height="74" viewBox="0 0 110 88" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
                 <defs>
-                  <linearGradient id="archBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2A3344"/>
-                    <stop offset="100%" stop-color="#141923"/>
+                  <linearGradient id="archShellGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2E384B"/>
+                    <stop offset="100%" stop-color="#171D28"/>
+                  </linearGradient>
+                  <linearGradient id="archPlinthGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#212836"/>
+                    <stop offset="100%" stop-color="#12161F"/>
                   </linearGradient>
                 </defs>
-                <rect x="16" y="48" width="64" height="32" rx="9" fill="url(#archBodyGrad)" stroke="#3E4A61" stroke-width="1.4"/>
-                <rect x="20" y="38" width="56" height="7" rx="3.5" fill="#FF6D5A"/>
-                <rect x="14" y="4" width="68" height="32" rx="11" fill="url(#archBodyGrad)" stroke="#43516A" stroke-width="1.4"/>
-                <rect x="21" y="10" width="54" height="20" rx="6" fill="#080A0F"/>
-                <rect x="33" y="17" width="9" height="4.5" rx="2.2" fill="#F4F4F0" class="keeper-eye"/>
-                <rect x="52" y="17" width="9" height="4.5" rx="2.2" fill="#F4F4F0" class="keeper-eye"/>
-                <circle cx="69" cy="15" r="2.2" fill="#34D399" class="keeper-led"/>
-                <text x="48" y="68" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">GUARDIAN</text>
+                <!-- Subtle diagnostic scan beam pointing left toward inspected stack -->
+                <polygon points="34,26 4,14 4,44 34,36" fill="#34D399" fill-opacity="0.16" class="keeper-scan"/>
+                <circle cx="8" cy="29" r="3" fill="#34D399" class="keeper-led"/>
+
+                <g transform="translate(26, 4) rotate(-4 36 40)">
+                  <path d="M14 48C14 42.5 18.5 38 24 38H52C57.5 38 62 42.5 62 48V64C62 69.5 57.5 74 52 74H24C18.5 74 14 69.5 14 64V48Z" fill="url(#archPlinthGrad)" stroke="#3D4B63" stroke-width="1.4"/>
+                  <rect x="17" y="30" width="42" height="6" rx="3" fill="#FF6D5A"/>
+                  <path d="M12 13C12 5.8 17.8 0 25 0H51C58.2 0 64 5.8 64 13V22C64 25.3 61.3 28 58 28H18C14.7 28 12 25.3 12 22V13Z" fill="url(#archShellGrad)" stroke="#485772" stroke-width="1.4"/>
+                  <rect x="18" y="6" width="40" height="17" rx="5" fill="#07090E"/>
+                  <!-- Eyes focused left inspecting node -->
+                  <rect x="22" y="12" width="7.5" height="4" rx="2" fill="#34D399" class="keeper-eye"/>
+                  <rect x="34" y="12" width="7.5" height="4" rx="2" fill="#34D399" class="keeper-eye"/>
+                  <circle cx="53" cy="9" r="2.1" fill="#34D399" class="keeper-led"/>
+                  <text x="38" y="59" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="8" font-weight="600">INSPECT</text>
+                </g>
               </svg>
+            </div>
+
+            <!-- Live 6-node Stack Pipeline Map -->
+            <div id="archPipeline" class="arch-pipeline" aria-label="Production stack data flow">
+              <span class="pipe-node active" data-layer="cloud">Cloud VPS</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node" data-layer="caddy">Caddy</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node" data-layer="n8n">n8n</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node" data-layer="redis">Redis</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node" data-layer="postgres">PostgreSQL</span>
+              <span class="pipe-arrow">&rarr;</span>
+              <span class="pipe-node" data-layer="backups">Backups</span>
             </div>
 
             <p id="inspectorDesc" class="inspector-desc">
@@ -711,39 +774,55 @@
             </div>
 
             <div class="backup-visual">
-              <svg width="94" height="106" viewBox="0 0 110 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OwnStack guardian beside backup verification checks">
+              <!-- Pose 5: Guardian calmly shielding encrypted backup vault -->
+              <svg width="112" height="110" viewBox="0 0 128 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="OwnStack guardian protecting encrypted off-site backups">
                 <defs>
-                  <linearGradient id="bakBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2A3344"/>
-                    <stop offset="100%" stop-color="#141923"/>
+                  <linearGradient id="bakShellGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#2E384B"/>
+                    <stop offset="100%" stop-color="#171D28"/>
+                  </linearGradient>
+                  <linearGradient id="bakPlinthGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#212836"/>
+                    <stop offset="100%" stop-color="#12161F"/>
                   </linearGradient>
                 </defs>
-                <ellipse cx="55" cy="116" rx="34" ry="5" fill="#07090D" opacity="0.8"/>
-                <rect x="20" y="66" width="70" height="44" rx="12" fill="url(#bakBodyGrad)" stroke="#3E4A61" stroke-width="1.5"/>
-                <rect x="24" y="53" width="62" height="9" rx="4" fill="#FF6D5A"/>
-                <rect x="18" y="8" width="74" height="42" rx="13" fill="url(#bakBodyGrad)" stroke="#43516A" stroke-width="1.5"/>
-                <rect x="26" y="15" width="58" height="26" rx="8" fill="#080A0F"/>
-                <rect x="38" y="24" width="10" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
-                <rect x="58" y="24" width="10" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
-                <circle cx="76" cy="21" r="2.4" fill="#34D399" class="keeper-led"/>
-                <!-- Checkmark badge held on chest -->
-                <rect x="31" y="75" width="48" height="24" rx="6" fill="#0D1118" stroke="#34D399" stroke-opacity="0.5"/>
-                <path d="M43 87 l4 4 10 -9" stroke="#34D399" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="63" y="90" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">OK</text>
+                <ellipse cx="64" cy="115" rx="46" ry="5.5" fill="#07090D" opacity="0.82"/>
+
+                <!-- Encrypted off-site vault cylinder/block on right -->
+                <rect x="78" y="54" width="40" height="54" rx="8" fill="#10151E" stroke="#34D399" stroke-opacity="0.55" stroke-width="1.3"/>
+                <rect x="84" y="64" width="28" height="7" rx="3" fill="#1B2432"/>
+                <rect x="84" y="75" width="28" height="7" rx="3" fill="#1B2432"/>
+                <circle cx="98" cy="94" r="7" fill="#34D399" fill-opacity="0.16" stroke="#34D399" stroke-width="1.2"/>
+                <path d="M95 94 l2.2 2.2 4.2 -4.5" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+                <!-- Guardian standing calmly beside vault -->
+                <path d="M16 70C16 63.4 21.4 58 28 58H62C68.6 58 74 63.4 74 70V94C74 102.3 67.3 109 59 109H31C22.7 109 16 102.3 16 94V70Z" fill="url(#bakPlinthGrad)" stroke="#3D4B63" stroke-width="1.5"/>
+                <rect x="19" y="47" width="52" height="8" rx="4" fill="#FF6D5A"/>
+                <path d="M14 26C14 14.95 22.95 6 34 6H56C67.05 6 76 14.95 76 26V36C76 40.4 72.4 44 68 44H22C17.6 44 14 40.4 14 36V26Z" fill="url(#bakShellGrad)" stroke="#485772" stroke-width="1.5"/>
+                <rect x="21" y="14" width="48" height="24" rx="7.5" fill="#07090E" stroke="#283244" stroke-width="1"/>
+                <rect x="32" y="22" width="9" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
+                <rect x="49" y="22" width="9" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
+                <circle cx="65" cy="18" r="2.2" fill="#34D399" class="keeper-led"/>
+
+                <!-- Key/Shield Emblem on Plinth -->
+                <rect x="27" y="69" width="36" height="22" rx="5" fill="#0B0E14" stroke="#34D399" stroke-opacity="0.45"/>
+                <text x="45" y="83" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">AES-KEY</text>
+                <!-- Stabilizer puck resting on vault -->
+                <rect x="70" y="75" width="11" height="7" rx="3.5" fill="#FF6D5A"/>
               </svg>
 
               <div class="backup-checks">
                 <div class="check-pill">
-                  <span class="check-pill-left"><span class="ok">&#10003;</span> Backup</span>
-                  <span class="check-pill-meta">Daily pg_dump + key</span>
+                  <span class="check-pill-left"><span class="ok">&#10003;</span> BACKUP</span>
+                  <span class="check-pill-meta">Daily pg_dump</span>
                 </div>
                 <div class="check-pill">
-                  <span class="check-pill-left"><span class="ok">&#10003;</span> Tested</span>
-                  <span class="check-pill-meta">Off-site S3 / B2 sync</span>
+                  <span class="check-pill-left"><span class="ok">&#10003;</span> RESTORE TEST</span>
+                  <span class="check-pill-meta">Verified before handover</span>
                 </div>
                 <div class="check-pill">
-                  <span class="check-pill-left"><span class="ok">&#10003;</span> Restored</span>
-                  <span class="check-pill-meta">Decryption verified</span>
+                  <span class="check-pill-left"><span class="ok">&#10003;</span> ENCRYPTION</span>
+                  <span class="check-pill-meta">N8N_ENCRYPTION_KEY</span>
                 </div>
               </div>
             </div>
@@ -790,6 +869,25 @@
               <h3>Production Setup + Migration</h3>
               <div class="price-tag">$299 <span class="price-strike">$499</span></div>
               <p class="price-note">One-time flat fee &bull; Delivered in 3–5 business days</p>
+              <!-- Pose 6: Subtle one-time investment visual cue -->
+              <div class="price-cue" aria-hidden="true">
+                <svg width="56" height="44" viewBox="0 0 72 56" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M8 31C8 27.1 11.1 24 15 24H37C40.9 24 44 27.1 44 31V42C44 46.4 40.4 50 36 50H16C11.6 50 8 46.4 8 42V31Z" fill="#1A212E" stroke="#3D4B63" stroke-width="1.3"/>
+                  <rect x="10" y="18" width="32" height="4.5" rx="2.2" fill="#FF6D5A"/>
+                  <path d="M7 9C7 4 11 0 16 0H36C41 0 45 4 45 9V13C45 15.2 43.2 17 41 17H11C8.8 17 7 15.2 7 13V9Z" fill="#232C3C" stroke="#485772" stroke-width="1.3"/>
+                  <rect x="12" y="4" width="28" height="10" rx="3.5" fill="#07090E"/>
+                  <rect x="19" y="7.5" width="5" height="3" rx="1.5" fill="#F4F4F0"/>
+                  <rect x="28" y="7.5" width="5" height="3" rx="1.5" fill="#F4F4F0"/>
+                  <circle cx="38" cy="5.5" r="1.5" fill="#34D399"/>
+                  <!-- Single solid owned 1x block placed on right -->
+                  <rect x="49" y="25" width="20" height="23" rx="5" fill="#10171C" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.2"/>
+                  <text x="59" y="40" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="700">1x</text>
+                </svg>
+                <div class="price-cue-copy">
+                  <strong>ONE-TIME BUILD</strong>
+                  <span>Pay once for setup &amp; migration—not another recurring SaaS bill.</span>
+                </div>
+              </div>
               <ul class="checklist">
                 <li>Full PostgreSQL + Redis queue-mode setup on your VPS</li>
                 <li>Custom domain, SSL, and webhook hardening</li>
@@ -849,20 +947,12 @@
             </div>
 
             <div style="display: flex; align-items: center; gap: 14px; padding-top: 8px; border-top: 1px solid var(--border);">
-              <svg width="64" height="62" viewBox="0 0 88 84" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                <defs>
-                  <linearGradient id="faqBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stop-color="#2A3344"/>
-                    <stop offset="100%" stop-color="#141923"/>
-                  </linearGradient>
-                </defs>
-                <rect x="14" y="46" width="60" height="28" rx="9" fill="url(#faqBodyGrad)" stroke="#3E4A61" stroke-width="1.4"/>
-                <rect x="18" y="37" width="52" height="6.5" rx="3" fill="#FF6D5A"/>
-                <rect x="12" y="6" width="64" height="29" rx="10" fill="url(#faqBodyGrad)" stroke="#43516A" stroke-width="1.4"/>
-                <rect x="19" y="12" width="50" height="17" rx="5" fill="#080A0F"/>
-                <rect x="30" y="18" width="8" height="4" rx="2" fill="#F4F4F0" class="keeper-eye"/>
-                <rect x="48" y="18" width="8" height="4" rx="2" fill="#F4F4F0" class="keeper-eye"/>
-                <circle cx="63" cy="17" r="2" fill="#34D399" class="keeper-led"/>
+              <svg width="52" height="52" viewBox="0 0 56 56" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <rect x="2" y="2" width="52" height="52" rx="12" fill="#0E1218" stroke="#283244" stroke-width="1.4"/>
+                <path d="M12 34C12 31.8 13.8 30 16 30H40C42.2 30 44 31.8 44 34V39C44 41.8 41.8 44 39 44H17C14.2 44 12 41.8 12 39V34Z" fill="#1A212E" stroke="#3D4B63" stroke-width="1.3"/>
+                <rect x="14" y="24" width="28" height="4.2" rx="2.1" fill="#FF6D5A"/>
+                <path d="M12 18C12 14.1 15.1 11 19 11H37C40.9 11 44 14.1 44 18V19C44 20.7 42.7 22 41 22H15C13.3 22 12 20.7 12 19V18Z" fill="#232C3C" stroke="#485772" stroke-width="1.3"/>
+                <circle cx="37.5" cy="16.5" r="2.2" fill="#34D399"/>
               </svg>
               <div style="font-size: 0.85rem; color: var(--text-soft);">
                 <strong>OwnStack Guarantee</strong>
@@ -932,24 +1022,36 @@
             </div>
           </div>
 
-          <svg width="118" height="114" viewBox="0 0 130 124" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <!-- Pose 7: Handover / completion -->
+          <svg width="142" height="118" viewBox="0 0 156 128" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
             <defs>
-              <linearGradient id="ctaBodyGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#2A3344"/>
-                <stop offset="100%" stop-color="#141923"/>
+              <linearGradient id="ctaShellGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#2E384B"/>
+                <stop offset="100%" stop-color="#171D28"/>
+              </linearGradient>
+              <linearGradient id="ctaPlinthGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#212836"/>
+                <stop offset="100%" stop-color="#12161F"/>
               </linearGradient>
             </defs>
-            <ellipse cx="65" cy="116" rx="40" ry="6" fill="#06080B" opacity="0.8"/>
-            <rect x="23" y="64" width="84" height="46" rx="14" fill="url(#ctaBodyGrad)" stroke="#3E4A61" stroke-width="1.5"/>
-            <rect x="33" y="76" width="64" height="22" rx="6" fill="#0D1118" stroke="#283244" stroke-width="1"/>
-            <text x="65" y="91" text-anchor="middle" fill="#D2D7E0" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">READY_15M</text>
-            <rect x="27" y="50" width="76" height="10" rx="4.5" fill="#FF6D5A"/>
-            <rect x="21" y="6" width="88" height="41" rx="14" fill="url(#ctaBodyGrad)" stroke="#43516A" stroke-width="1.5"/>
-            <rect x="30" y="13" width="70" height="26" rx="8" fill="#080A0F"/>
-            <rect x="44" y="21" width="11" height="5.5" rx="2.75" fill="#F4F4F0" class="keeper-eye"/>
-            <rect x="69" y="21" width="11" height="5.5" rx="2.75" fill="#F4F4F0" class="keeper-eye"/>
-            <path d="M56 32 q7 3.5 14 0" stroke="#94A0B4" stroke-width="1.7" stroke-linecap="round" fill="none"/>
-            <circle cx="91" cy="20" r="2.6" fill="#34D399" class="keeper-led"/>
+            <ellipse cx="76" cy="118" rx="56" ry="6" fill="#06080B" opacity="0.82"/>
+
+            <!-- Guardian extending root handover keycard -->
+            <path d="M16 74C16 66.8 21.8 61 29 61H69C76.2 61 82 66.8 82 74V99C82 107.8 74.8 115 66 115H32C23.2 115 16 107.8 16 99V74Z" fill="url(#ctaPlinthGrad)" stroke="#3D4B63" stroke-width="1.5"/>
+            <rect x="19" y="50" width="60" height="8.5" rx="4.2" fill="#FF6D5A"/>
+            <path d="M14 27C14 15.4 23.4 6 35 6H63C74.6 6 84 15.4 84 27V38C84 42.4 80.4 46 76 46H22C17.6 46 14 42.4 14 38V27Z" fill="url(#ctaShellGrad)" stroke="#485772" stroke-width="1.5"/>
+            <rect x="22" y="14" width="54" height="25" rx="8" fill="#07090E" stroke="#283244" stroke-width="1"/>
+            <rect x="33" y="21" width="10" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
+            <rect x="55" y="21" width="10" height="5" rx="2.5" fill="#F4F4F0" class="keeper-eye"/>
+            <path d="M43 32 q6 3.5 12 0" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+            <circle cx="71" cy="19" r="2.4" fill="#34D399" class="keeper-led"/>
+            <text x="49" y="92" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="600">DAY 5</text>
+
+            <!-- Handover Keycard -->
+            <rect x="82" y="66" width="66" height="38" rx="8" fill="#0E1418" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.4"/>
+            <rect x="76" y="81" width="10" height="7" rx="3.5" fill="#FF6D5A"/>
+            <text x="115" y="82" text-anchor="middle" fill="#86EFAC" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="700">HANDOVER ✓</text>
+            <text x="115" y="95" text-anchor="middle" fill="#D2D7E0" font-family="JetBrains Mono, monospace" font-size="7.5">ROOT ACCESS</text>
           </svg>
         </div>
       </div>
