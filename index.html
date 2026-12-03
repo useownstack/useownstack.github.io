@@ -4,7 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>OwnStack &mdash; Self-Hosted n8n Setup &amp; Zapier Migration</title>
-  <meta name="description" content="Production self-hosted n8n deployment on your own $12/mo VPS. PostgreSQL + Redis queue mode, encrypted off-site backups, error alerts, and Zapier/Make workflow migration." />
+  <meta name="description" content="Production self-hosted n8n deployment on your own ~$12/mo VPS. PostgreSQL + Redis queue mode, encrypted off-site backups, error alerts, and Zapier/Make workflow migration." />
+  <meta name="theme-color" content="#090b0f" />
+  <meta property="og:title" content="OwnStack — Self-Hosted n8n Setup &amp; Zapier Migration" />
+  <meta property="og:description" content="Stop paying $300–$1,000+/mo for Zapier &amp; Make. OwnStack deploys production queue-mode n8n inside your own cloud account for one flat fee." />
+  <meta property="og:type" content="website" />
   <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -12,6 +16,7 @@
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
   <header>
     <div class="container nav">
       <a href="#" class="brand" aria-label="OwnStack Home">
@@ -64,7 +69,7 @@
     </div>
   </header>
 
-  <main>
+  <main id="main-content">
     <!-- 1. HERO: You're paying too much. Own your automation stack. -->
     <section class="hero grid-bg">
       <div class="container hero-layout">
@@ -78,7 +83,7 @@
             <span class="h1-accent">Own Your Automation Stack.</span>
           </h1>
           <p class="hero-sub">
-            OwnStack deploys production-grade, self-hosted <strong>n8n</strong> on your own $12/mo VPS—with PostgreSQL + Redis queue mode, encrypted off-site backups, failure alerts, and your top workflows migrated—for one flat fee.
+            OwnStack deploys production-grade, self-hosted <strong>n8n</strong> on your own ~$12/mo VPS (e.g. 2 vCPU / 4 GB RAM)—with PostgreSQL + Redis queue mode, encrypted off-site backups, failure alerts, and your top workflows migrated—for one flat fee.
           </p>
           <div class="hero-cta">
             <a href="https://cal.com/ownstack/15min" class="btn btn-primary">Book a Free 15-Min Cost Audit</a>
@@ -188,7 +193,7 @@
                 <path d="M16 94C16 84.06 24.06 76 34 76H86C95.94 76 104 84.06 104 94V132C104 144.15 94.15 154 82 154H38C25.85 154 16 144.15 16 132V94Z" fill="url(#heroPlinthGrad)" stroke="#3D4B63" stroke-width="1.5"/>
                 <!-- Recessed telemetry plate & machined vents -->
                 <rect x="29" y="92" width="62" height="30" rx="8" fill="#0B0E14" stroke="#252F42" stroke-width="1.1"/>
-                <text x="60" y="110.5" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">VPS &bull; $12/mo</text>
+                <text x="60" y="110.5" text-anchor="middle" fill="#94A0B4" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600">VPS &bull; ~$12/mo</text>
                 <rect x="40" y="135" width="10" height="3" rx="1.5" fill="#334056"/>
                 <rect x="55" y="135" width="10" height="3" rx="1.5" fill="#334056"/>
                 <rect x="70" y="135" width="10" height="3" rx="1.5" fill="#334056"/>
@@ -360,7 +365,7 @@
             </div>
 
             <a href="https://cal.com/ownstack/15min" class="btn btn-primary" style="width: 100%;">
-              Audit My Exact Savings (15 Min)
+              Book a Free 15-Min Cost Audit
             </a>
           </div>
         </div>
@@ -550,7 +555,7 @@
 
         <div class="arch-layout reveal">
           <!-- Clickable Stack Layers -->
-          <div class="stack-list" role="list" aria-label="OwnStack Infrastructure Layers">
+          <div class="stack-list" aria-label="OwnStack Infrastructure Layers">
             <div class="stack-item active" data-layer="cloud">
               <button type="button" class="stack-layer active" data-layer="cloud" aria-pressed="true">
                 <div class="stack-layer-left">
@@ -634,6 +639,20 @@
               </button>
               <div class="stack-inline-detail"></div>
             </div>
+
+            <div class="stack-item" data-layer="alerts">
+              <button type="button" class="stack-layer" data-layer="alerts" aria-pressed="false">
+                <div class="stack-layer-left">
+                  <span class="stack-index">07</span>
+                  <div>
+                    <div class="stack-name">Failure Alerts &amp; Disk Guardrails</div>
+                    <div class="stack-role">Global Error Trigger + 7d/10k run pruning</div>
+                  </div>
+                </div>
+                <span class="stack-tag">ALERTS</span>
+              </button>
+              <div class="stack-inline-detail"></div>
+            </div>
           </div>
 
           <!-- Operator / Keeper Inspector Panel (Pose 4: Inspecting infrastructure) -->
@@ -678,19 +697,21 @@
               </svg>
             </div>
 
-            <!-- Live 6-node Stack Pipeline Map -->
+            <!-- Live 7-node Stack Pipeline Map -->
             <div id="archPipeline" class="arch-pipeline" aria-label="Production stack data flow">
-              <span class="pipe-node active" data-layer="cloud">Cloud VPS</span>
-              <span class="pipe-arrow">&rarr;</span>
-              <span class="pipe-node" data-layer="caddy">Caddy</span>
-              <span class="pipe-arrow">&rarr;</span>
-              <span class="pipe-node" data-layer="n8n">n8n</span>
-              <span class="pipe-arrow">&rarr;</span>
-              <span class="pipe-node" data-layer="redis">Redis</span>
-              <span class="pipe-arrow">&rarr;</span>
-              <span class="pipe-node" data-layer="postgres">PostgreSQL</span>
-              <span class="pipe-arrow">&rarr;</span>
-              <span class="pipe-node" data-layer="backups">Backups</span>
+              <button type="button" class="pipe-node active" data-layer="cloud">Cloud VPS</button>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="pipe-node" data-layer="caddy">Caddy</button>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="pipe-node" data-layer="n8n">n8n</button>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="pipe-node" data-layer="redis">Redis</button>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="pipe-node" data-layer="postgres">PostgreSQL</button>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="pipe-node" data-layer="backups">Backups</button>
+              <span class="pipe-arrow" aria-hidden="true">&rarr;</span>
+              <button type="button" class="pipe-node" data-layer="alerts">Alerts</button>
             </div>
 
             <p id="inspectorDesc" class="inspector-desc">
@@ -766,8 +787,14 @@
           <!-- Backup & Restore Spotlight with OwnStack Keeper -->
           <div class="backup-card">
             <div>
-              <span class="section-kicker">04 &bull; Tested Reliability</span>
-              <h2 class="section-title" style="font-size: 1.55rem;">Backups Are Nice. Tested Restores Are Better.</h2>
+              <div class="backup-card-head">
+                <span class="section-kicker" style="margin-bottom: 0;">04 &bull; Tested Reliability</span>
+                <span class="stage-pill">
+                  <span class="status-dot pulse" aria-hidden="true"></span>
+                  HEALTHY
+                </span>
+              </div>
+              <h2 class="section-title" style="font-size: 1.55rem; margin-top: 10px;">Backups Are Nice. Tested Restores Are Better.</h2>
               <p class="section-sub" style="font-size: 0.95rem; margin-bottom: 0;">
                 Most tutorials dump a database and forget the encryption key—leaving credentials unreadable after a crash. Every OwnStack deploy passes a live restore drill before handover.
               </p>
@@ -817,12 +844,20 @@
                   <span class="check-pill-meta">Daily pg_dump</span>
                 </div>
                 <div class="check-pill">
+                  <span class="check-pill-left"><span class="ok">&#10003;</span> ENCRYPTION</span>
+                  <span class="check-pill-meta">N8N_ENCRYPTION_KEY</span>
+                </div>
+                <div class="check-pill">
                   <span class="check-pill-left"><span class="ok">&#10003;</span> RESTORE TEST</span>
                   <span class="check-pill-meta">Verified before handover</span>
                 </div>
                 <div class="check-pill">
-                  <span class="check-pill-left"><span class="ok">&#10003;</span> ENCRYPTION</span>
-                  <span class="check-pill-meta">N8N_ENCRYPTION_KEY</span>
+                  <span class="check-pill-left"><span class="ok">&#10003;</span> ERROR ALERTS</span>
+                  <span class="check-pill-meta">Slack / Discord / Email</span>
+                </div>
+                <div class="check-pill">
+                  <span class="check-pill-left"><span class="ok">&#10003;</span> DISK GUARDRAILS</span>
+                  <span class="check-pill-meta">Auto-prune + caps</span>
                 </div>
               </div>
             </div>
@@ -867,8 +902,8 @@
             <div>
               <span class="price-badge beta">Launch Beta (First 2 Clients)</span>
               <h3>Production Setup + Migration</h3>
-              <div class="price-tag">$299 <span class="price-strike">$499</span></div>
-              <p class="price-note">One-time flat fee &bull; Delivered in 3–5 business days</p>
+              <div class="price-tag">$299 <span class="price-strike">$499</span> <span class="price-unit">one-time</span></div>
+              <p class="price-note">One-time flat setup fee &bull; Delivered in 3–5 business days</p>
               <!-- Pose 6: Subtle one-time investment visual cue -->
               <div class="price-cue" aria-hidden="true">
                 <svg width="56" height="44" viewBox="0 0 72 56" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -904,8 +939,8 @@
             <div>
               <span class="price-badge care">Optional Ongoing Care</span>
               <h3>Care &amp; Automation Retainer</h3>
-              <div class="price-tag">$249 <span class="price-unit">/ month</span></div>
-              <p class="price-note">Cancel anytime &bull; Never touch SSH or upgrades yourself</p>
+              <div class="price-tag">$249 <span class="price-unit">/ month (optional)</span></div>
+              <p class="price-note">100% optional &bull; Cancel anytime &bull; Never touch SSH yourself</p>
               <ul class="checklist">
                 <li>Safe, tested n8n version upgrades (zero surprise breakage)</li>
                 <li>Monthly backup restore verification &amp; uptime monitoring</li>

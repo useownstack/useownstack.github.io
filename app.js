@@ -153,6 +153,16 @@
         ['Key Safety', 'Pairs DB dump with N8N_ENCRYPTION_KEY'],
         ['Verification', 'Full restore tested cleanly before Day 5 sign-off']
       ]
+    },
+    alerts: {
+      badge: 'LAYER 07 • OBSERVABILITY',
+      title: 'Zero-Silent-Failure Alerts & Disk Guardrails',
+      desc: 'Global Error Trigger alerts Slack, Discord, or email the moment any workflow fails, while automated execution pruning and container memory caps protect VPS storage.',
+      specs: [
+        ['Error Trigger', 'Instant Slack / Discord / Email failure notifications'],
+        ['Disk Guardrails', 'Auto-pruning (7 days / 10,000 runs max)'],
+        ['Memory Caps', 'Per-container resource limits prevent OOM freezes']
+      ]
     }
   };
 
@@ -215,6 +225,10 @@
 
   layerButtons.forEach((btn) => {
     btn.addEventListener('click', () => selectLayer(btn.dataset.layer));
+  });
+
+  pipeNodes.forEach((node) => {
+    node.addEventListener('click', () => selectLayer(node.dataset.layer));
   });
 
   selectLayer('cloud');
